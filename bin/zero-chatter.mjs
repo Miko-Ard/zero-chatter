@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -7,13 +8,19 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PKG_ROOT = path.resolve(__dirname, '..');
+const HOME_DIR = os.homedir();
 
 const TARGETS = [
-  { id: 'antigravity', label: 'Antigravity CLI / IDE', file: 'GEMINI.md' },
-  { id: 'claude', label: 'Claude Code CLI', file: 'CLAUDE.md' },
-  { id: 'codex', label: 'OpenAI Codex CLI', file: 'AGENTS.md' },
-  { id: 'cursor', label: 'Cursor IDE', file: '.cursorrules' },
-  { id: 'windsurf', label: 'Windsurf IDE', file: '.windsurfrules' },
+  { id: 'antigravity', label: 'Antigravity CLI / IDE', file: 'GEMINI.md', globalPath: path.join(HOME_DIR, '.gemini', 'config', 'GEMINI.md') },
+  { id: 'claude', label: 'Claude Code CLI', file: 'CLAUDE.md', globalPath: path.join(HOME_DIR, '.claude', 'CLAUDE.md') },
+  { id: 'codex', label: 'OpenAI Codex CLI', file: 'AGENTS.md', globalPath: path.join(HOME_DIR, '.codex', 'AGENTS.md') },
+  { id: 'cursor', label: 'Cursor IDE', file: '.cursorrules', globalPath: null },
+  { id: 'windsurf', label: 'Windsurf IDE', file: '.windsurfrules', globalPath: null },
+];
+
+const SCOPES = [
+  { id: 'project', label: 'Current project folder only (Recommended — isolated to this repo)' },
+  { id: 'global', label: 'Global / System-wide (Applies to ALL sessions for this AI tool)' },
 ];
 
 const MODES = [
@@ -39,6 +46,7 @@ function parseFlags(argv) {
     else if (a === '--memory') flags.memory = true;
     else if (a === '--force') flags.force = true;
     else if (a === '--agent' && argv[i + 1]) { flags.agent = argv[++i]; }
+    else if (a === '--scope' && argv[i + 1]) { flags.scope = argv[++i]; }
     else if (a === '--dir' && argv[i + 1]) { flags.dir = argv[++i]; }
   }
   return flags;
@@ -53,10 +61,11 @@ ${C.bold}Interactive TUI:${C.reset}
 
 ${C.bold}Non-interactive flags:${C.reset}
   --agent <antigravity|claude|codex|cursor|windsurf>
-  --memory         Also install docs/memory/ (3 plain Markdown files)
-  --dir <path>     Target project directory (default: current directory)
-  --force          Overwrite existing rules file without prompting
-  -h, --help       Show this help
+  --scope <project|global>   Install in current folder only (default) or globally
+  --memory                   Also install docs/memory/ (3 plain Markdown files)
+  --dir <path>               Target project directory (default: current directory)
+  --force                    Overwrite existing rules file without prompting
+  -h, --help                 Show this help
 `);
 }
 
@@ -106,18 +115,24 @@ function selectMenu(title, options) {
   });
 }
 
-async function install({ target, includeMemory, targetDir, force }) {
+async function install({ target, scope, includeMemory, targetDir, force }) {
   const rulesSrc = fs.readFileSync(path.join(PKG_ROOT, 'rules', 'antigravity-silent-rules.md'), 'utf8').trimEnd();
   const addendumSrc = fs.readFileSync(path.join(PKG_ROOT, 'obsidian-templates', 'OBSIDIAN-RULES-ADDENDUM.md'), 'utf8').trimEnd();
   const finalRules = includeMemory ? `${rulesSrc}\n\n${addendumSrc}\n` : `${rulesSrc}\n`;
 
-  const destPath = path.join(targetDir, target.file);
+  const isGlobal = scope === 'global';
+  if (isGlobal && !target.globalPath) {
+    console.log(`${C.yellow}! ${target.label} only supports project-scoped rules. Installing in current folder instead.${C.reset}`);
+  }
+  const destPath = isGlobal && target.globalPath ? target.globalPath : path.join(targetDir, target.file);
+  fs.mkdirSync(path.dirname(destPath), { recursive: true });
+
   if (fs.existsSync(destPath) && !force) {
     if (!process.stdin.isTTY) {
-      console.error(`${C.yellow}! ${target.file} already exists. Use --force to overwrite.${C.reset}`);
+      console.error(`${C.yellow}! ${destPath} already exists. Use --force to overwrite.${C.reset}`);
       process.exit(1);
     }
-    const action = await selectMenu(`${target.file} already exists in this folder. What should we do?`, [
+    const action = await selectMenu(`${path.basename(destPath)} already exists at ${destPath}. What should we do?`, [
       { id: 'append', label: 'Append zero-chatter rules to the end of existing file (Safe)' },
       { id: 'overwrite', label: 'Overwrite existing file' },
       { id: 'cancel', label: 'Cancel' },
@@ -152,7 +167,8 @@ async function install({ target, includeMemory, targetDir, force }) {
     }
   }
 
-  console.log(`\n${C.green}${C.bold}Done!${C.reset} Start a new session in ${C.bold}${target.label}${C.reset} to use zero-chatter.`);
+  const scopeNote = isGlobal && target.globalPath ? 'globally (all sessions)' : 'in this project folder only';
+  console.log(`\n${C.green}${C.bold}Done!${C.reset} zero-chatter is active ${C.bold}${scopeNote}${C.reset} for ${C.bold}${target.label}${C.reset}.`);
   console.log(`${C.dim}Optional: for extra CLI log savings, install rtk-ai/rtk.${C.reset}\n`);
 }
 
@@ -171,14 +187,18 @@ async function main() {
       console.error(`${C.red}Unknown agent: ${flags.agent}${C.reset}`);
       process.exit(1);
     }
-    await install({ target, includeMemory: !!flags.memory, targetDir, force: !!flags.force });
+    const scope = flags.scope === 'global' ? 'global' : 'project';
+    await install({ target, scope, includeMemory: !!flags.memory, targetDir, force: !!flags.force });
     return;
   }
 
   console.log(`\n${C.bold}zero-chatter${C.reset} ${C.dim}v1.0.0 — Zero narration. Full reasoning. Verified results.${C.reset}\n`);
   const target = await selectMenu('Which AI coding CLI / IDE are you using?', TARGETS);
+  const scopeChoice = target.globalPath
+    ? await selectMenu(`Install scope for ${target.label}:`, SCOPES)
+    : { id: 'project' };
   const mode = await selectMenu('Choose installation profile:', MODES);
-  await install({ target, includeMemory: mode.id === 'memory', targetDir, force: !!flags.force });
+  await install({ target, scope: scopeChoice.id, includeMemory: mode.id === 'memory', targetDir, force: !!flags.force });
 }
 
 main().catch((err) => {
