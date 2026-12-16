@@ -110,15 +110,28 @@ Tested directly against Roblox Studio via MCP on two real-world workloads:
 
 ## Quick Start
 
-### 1. Drop-In Rules (Works Across AI Coding CLIs)
-Copy [`rules/antigravity-silent-rules.md`](./rules/antigravity-silent-rules.md) to the root of your repository using your CLI's filename:
+### 1. One-Command Interactive Installer (Recommended)
+Run this inside your project root to launch the interactive arrow-key TUI (`↑/↓` + `Enter`) and automatically install the right rules file for your AI coding CLI or IDE (zero dependencies):
 
-| AI Coding CLI | Target Filename |
-| :--- | :--- |
-| **Antigravity CLI** | `GEMINI.md` *(or `AGENTS.md`)* |
-| **Claude Code CLI** | `CLAUDE.md` |
-| **OpenAI Codex CLI** | `AGENTS.md` |
-| **Cursor / Windsurf** | `.cursorrules` / `.windsurfrules` |
+```bash
+npx github:Miko-Ard/zero-chatter
+```
+
+Or install non-interactively with flags:
+```bash
+npx github:Miko-Ard/zero-chatter --agent antigravity           # installs GEMINI.md
+npx github:Miko-Ard/zero-chatter --agent claude                # installs CLAUDE.md
+npx github:Miko-Ard/zero-chatter --agent codex --memory        # installs AGENTS.md + docs/memory/
+```
+
+| AI Coding Tool | Installed File | Scope |
+| :--- | :--- | :--- |
+| **Antigravity CLI / IDE** | `GEMINI.md` | CLI & IDE |
+| **Claude Code CLI** | `CLAUDE.md` | CLI |
+| **OpenAI Codex CLI** | `AGENTS.md` | CLI |
+| **Cursor IDE** | `.cursorrules` | IDE |
+| **Windsurf IDE** | `.windsurfrules` | IDE |
+| **Claude Desktop / Web** *(manual)* | Copy [`rules/antigravity-silent-rules.md`](./rules/antigravity-silent-rules.md) into **Project Instructions** or **Custom Instructions** | Desktop / Web App |
 
 ### 2. Optional: Add Terminal Log Filtering (`rtk-ai/rtk`)
 If your project runs heavy terminal tests or git commands, install [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) and initialize it locally:

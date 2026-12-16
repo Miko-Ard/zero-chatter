@@ -1,0 +1,33 @@
+{
+  "name": "zero-chatter",
+  "version": "1.0.0",
+  "description": "Interactive installer for zero-chatter silent execution rules and optional Markdown memory bridge across AI coding CLIs and IDEs.",
+  "type": "module",
+  "bin": {
+    "zero-chatter": "./bin/zero-chatter.mjs"
+  },
+  "files": [
+    "bin/",
+    "rules/",
+    "obsidian-templates/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "antigravity",
+    "claude-code",
+    "codex",
+    "cursor",
+    "windsurf",
+    "token-efficiency",
+    "ai-coding-cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Miko-Ard/zero-chatter.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
