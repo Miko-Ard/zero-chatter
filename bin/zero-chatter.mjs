@@ -10,11 +10,14 @@ const __dirname = path.dirname(__filename);
 const PKG_ROOT = path.resolve(__dirname, '..');
 const HOME_DIR = os.homedir();
 
+const BLOCK_START = '<!-- zero-chatter:start -->';
+const BLOCK_END = '<!-- zero-chatter:end -->';
+
 const TARGETS = [
   { id: 'antigravity', label: 'Antigravity CLI / IDE', file: 'GEMINI.md', globalPath: path.join(HOME_DIR, '.gemini', 'config', 'GEMINI.md') },
   { id: 'claude', label: 'Claude Code CLI', file: 'CLAUDE.md', globalPath: path.join(HOME_DIR, '.claude', 'CLAUDE.md') },
   { id: 'codex', label: 'OpenAI Codex CLI', file: 'AGENTS.md', globalPath: path.join(HOME_DIR, '.codex', 'AGENTS.md') },
-  { id: 'cursor', label: 'Cursor IDE', file: '.cursorrules', globalPath: null },
+  { id: 'cursor', label: 'Cursor IDE (.cursor/rules/zero-chatter.mdc)', file: path.join('.cursor', 'rules', 'zero-chatter.mdc'), globalPath: null, mdcFrontmatter: true },
   { id: 'windsurf', label: 'Windsurf IDE', file: '.windsurfrules', globalPath: null },
 ];
 
@@ -58,17 +61,22 @@ function parseFlags(argv) {
     if (a === '--help' || a === '-h') flags.help = true;
     else if (a === '--memory') flags.memory = true;
     else if (a === '--force') flags.force = true;
+    else if (a === '--uninstall') flags.uninstall = true;
     else if (a === '--agent' && argv[i + 1]) { flags.agent = argv[++i]; }
     else if (a === '--scope' && argv[i + 1]) { flags.scope = argv[++i]; }
     else if (a === '--mode' && argv[i + 1]) { flags.mode = argv[++i]; }
     else if (a === '--dir' && argv[i + 1]) { flags.dir = argv[++i]; }
+    else {
+      console.error(`${C.red}Unknown or incomplete flag: ${a}${C.reset}`);
+      process.exit(1);
+    }
   }
   return flags;
 }
 
 function printHelp() {
   console.log(`
-${C.bold}zero-chatter${C.reset} — Interactive Token-Slim Rules Installer
+${C.bold}zero-chatter${C.reset} v1.2.0 — Interactive Token-Slim Rules Installer
 
 ${C.bold}Interactive TUI:${C.reset}
   npx github:Miko-Ard/zero-chatter
@@ -76,12 +84,34 @@ ${C.bold}Interactive TUI:${C.reset}
 ${C.bold}Non-interactive flags:${C.reset}
   --agent <antigravity|claude|codex|cursor|windsurf>
   --scope <project|global>        Install in current folder (default) or globally
-  --mode <natural|ultra-slim>     Output mode: natural (default) or ultra-slim receipt
+  --mode <natural|ultra-slim>     Output mode: natural (default) or ultra-slim
   --memory                        Also install docs/memory/ (3 plain Markdown files)
+  --uninstall                     Cleanly remove zero-chatter managed block/file
   --dir <path>                    Target project directory (default: current directory)
-  --force                         Overwrite existing rules file without prompting
+  --force                         Overwrite existing non-managed file without prompting
   -h, --help                      Show this help
 `);
+}
+
+function wrapManagedBlock(content, mdcFrontmatter = false) {
+  const prefix = mdcFrontmatter
+    ? `---\ndescription: zero-chatter silent execution and token-slim rules\nalwaysApply: true\n---\n\n`
+    : '';
+  return `${prefix}${BLOCK_START}\n${content.trim()}\n${BLOCK_END}\n`;
+}
+
+function upsertManagedBlock(existingContent, newBlock) {
+  const re = new RegExp(`${BLOCK_START}[\\s\\S]*?${BLOCK_END}\\r?\\n?`, 'm');
+  if (re.test(existingContent)) {
+    return { updated: true, content: existingContent.replace(re, newBlock) };
+  }
+  return { updated: false, content: `${existingContent.trimEnd()}\n\n${newBlock}` };
+}
+
+function removeManagedBlock(existingContent) {
+  const re = new RegExp(`\\r?\\n?${BLOCK_START}[\\s\\S]*?${BLOCK_END}\\r?\\n?`, 'm');
+  if (!re.test(existingContent)) return null;
+  return existingContent.replace(re, '').trim();
 }
 
 function selectMenu(title, options) {
@@ -95,7 +125,7 @@ function selectMenu(title, options) {
       for (let i = 0; i < options.length; i++) {
         const prefix = i === idx ? `${C.green}❯${C.reset}` : ' ';
         const text = i === idx ? `${C.bold}${options[i].label}${C.reset}` : `${C.dim}${options[i].label}${C.reset}`;
-        const extra = options[i].file ? ` ${C.dim}(${options[i].file})${C.reset}` : '';
+        const extra = options[i].file && !options[i].label.includes(options[i].file) ? ` ${C.dim}(${options[i].file})${C.reset}` : '';
         process.stdout.write(`  ${prefix} ${text}${extra}\n`);
       }
       process.stdout.write('\n');
@@ -130,10 +160,33 @@ function selectMenu(title, options) {
   });
 }
 
+function uninstall({ target, scope, targetDir }) {
+  const isGlobal = scope === 'global';
+  const destPath = isGlobal && target.globalPath ? target.globalPath : path.join(targetDir, target.file);
+  if (!fs.existsSync(destPath)) {
+    console.log(`${C.yellow}• Not found: ${destPath}${C.reset}`);
+    return;
+  }
+  const existing = fs.readFileSync(destPath, 'utf8');
+  const stripped = removeManagedBlock(existing);
+  if (stripped === null) {
+    console.log(`${C.yellow}! ${destPath} does not contain a zero-chatter managed block. No changes made.${C.reset}`);
+    return;
+  }
+  if (stripped.length === 0 || (target.mdcFrontmatter && /^---[\s\S]*---$/.test(stripped))) {
+    fs.unlinkSync(destPath);
+    console.log(`${C.green}✓${C.reset} Removed ${C.bold}${destPath}${C.reset}`);
+  } else {
+    fs.writeFileSync(destPath, `${stripped}\n`, 'utf8');
+    console.log(`${C.green}✓${C.reset} Removed zero-chatter block from ${C.bold}${destPath}${C.reset} (kept your other rules)`);
+  }
+}
+
 async function install({ target, scope, mode, includeMemory, targetDir, force }) {
   const rulesSrc = fs.readFileSync(path.join(PKG_ROOT, 'rules', mode.ruleFile), 'utf8').trimEnd();
   const addendumSrc = fs.readFileSync(path.join(PKG_ROOT, 'obsidian-templates', 'OBSIDIAN-RULES-ADDENDUM.md'), 'utf8').trimEnd();
-  const finalRules = includeMemory ? `${rulesSrc}\n\n${addendumSrc}\n` : `${rulesSrc}\n`;
+  const rawBody = includeMemory ? `${rulesSrc}\n\n${addendumSrc}` : rulesSrc;
+  const managedBlock = wrapManagedBlock(rawBody, !!target.mdcFrontmatter);
 
   const isGlobal = scope === 'global';
   if (isGlobal && !target.globalPath) {
@@ -142,29 +195,41 @@ async function install({ target, scope, mode, includeMemory, targetDir, force })
   const destPath = isGlobal && target.globalPath ? target.globalPath : path.join(targetDir, target.file);
   fs.mkdirSync(path.dirname(destPath), { recursive: true });
 
-  if (fs.existsSync(destPath) && !force) {
-    if (!process.stdin.isTTY) {
-      console.error(`${C.yellow}! ${destPath} already exists. Use --force to overwrite.${C.reset}`);
-      process.exit(1);
-    }
-    const action = await selectMenu(`${path.basename(destPath)} already exists at ${destPath}. What should we do?`, [
-      { id: 'overwrite', label: 'Overwrite with selected zero-chatter mode' },
-      { id: 'append', label: 'Append zero-chatter rules to the end of existing file' },
-      { id: 'cancel', label: 'Cancel' },
-    ]);
-    if (action.id === 'cancel') {
-      console.log('Cancelled. No files modified.');
-      return;
-    }
-    if (action.id === 'append') {
-      fs.appendFileSync(destPath, `\n\n${finalRules}`, 'utf8');
-      console.log(`${C.green}✓${C.reset} Appended zero-chatter (${mode.id}) rules to ${C.bold}${destPath}${C.reset}`);
-    } else {
-      fs.writeFileSync(destPath, finalRules, 'utf8');
+  if (fs.existsSync(destPath)) {
+    const existing = fs.readFileSync(destPath, 'utf8');
+    if (existing.includes(BLOCK_START) && existing.includes(BLOCK_END)) {
+      const { content } = upsertManagedBlock(existing, wrapManagedBlock(rawBody, false));
+      fs.writeFileSync(destPath, content, 'utf8');
+      console.log(`${C.green}✓${C.reset} Updated existing zero-chatter block in ${C.bold}${destPath}${C.reset} (${mode.id} mode)`);
+    } else if (force) {
+      fs.writeFileSync(destPath, managedBlock, 'utf8');
       console.log(`${C.green}✓${C.reset} Installed ${C.bold}${destPath}${C.reset} (${mode.id} mode)`);
+    } else {
+      if (!process.stdin.isTTY) {
+        console.error(`${C.yellow}! ${destPath} already exists. Use --force to overwrite.${C.reset}`);
+        process.exit(1);
+      }
+      const action = await selectMenu(`${path.basename(destPath)} already exists at ${destPath}. What should we do?`, [
+        { id: 'append', label: 'Append managed zero-chatter block (Safe — keeps your existing rules)' },
+        { id: 'overwrite', label: 'Overwrite existing file (creates .bak backup first)' },
+        { id: 'cancel', label: 'Cancel' },
+      ]);
+      if (action.id === 'cancel') {
+        console.log('Cancelled. No files modified.');
+        return;
+      }
+      if (action.id === 'append') {
+        const { content } = upsertManagedBlock(existing, wrapManagedBlock(rawBody, false));
+        fs.writeFileSync(destPath, content, 'utf8');
+        console.log(`${C.green}✓${C.reset} Appended managed zero-chatter block (${mode.id}) to ${C.bold}${destPath}${C.reset}`);
+      } else {
+        fs.copyFileSync(destPath, `${destPath}.bak`);
+        fs.writeFileSync(destPath, managedBlock, 'utf8');
+        console.log(`${C.green}✓${C.reset} Backed up to ${destPath}.bak and installed ${C.bold}${destPath}${C.reset} (${mode.id} mode)`);
+      }
     }
   } else {
-    fs.writeFileSync(destPath, finalRules, 'utf8');
+    fs.writeFileSync(destPath, managedBlock, 'utf8');
     console.log(`${C.green}✓${C.reset} Installed ${C.bold}${destPath}${C.reset} (${mode.id} mode)`);
   }
 
@@ -184,7 +249,7 @@ async function install({ target, scope, mode, includeMemory, targetDir, force })
 
   const scopeNote = isGlobal && target.globalPath ? 'globally (all sessions)' : 'in this project folder only';
   console.log(`\n${C.green}${C.bold}Done!${C.reset} zero-chatter (${C.bold}${mode.id}${C.reset}) is active ${C.bold}${scopeNote}${C.reset} for ${C.bold}${target.label}${C.reset}.`);
-  console.log(`${C.dim}Optional: for extra CLI log savings, install rtk-ai/rtk.${C.reset}\n`);
+  console.log(`${C.dim}To remove later: npx github:Miko-Ard/zero-chatter --agent ${target.id} --scope ${isGlobal ? 'global' : 'project'} --uninstall${C.reset}\n`);
 }
 
 async function main() {
@@ -196,19 +261,32 @@ async function main() {
 
   const targetDir = flags.dir ? path.resolve(flags.dir) : process.cwd();
 
+  if (flags.scope && !['project', 'global'].includes(flags.scope)) {
+    console.error(`${C.red}Invalid --scope "${flags.scope}". Use "project" or "global".${C.reset}`);
+    process.exit(1);
+  }
+  if (flags.mode && !MODES.some((m) => m.id === flags.mode.toLowerCase())) {
+    console.error(`${C.red}Invalid --mode "${flags.mode}". Use "natural" or "ultra-slim".${C.reset}`);
+    process.exit(1);
+  }
+
   if (flags.agent) {
     const target = TARGETS.find((t) => t.id === flags.agent.toLowerCase());
     if (!target) {
-      console.error(`${C.red}Unknown agent: ${flags.agent}${C.reset}`);
+      console.error(`${C.red}Unknown --agent "${flags.agent}". Valid: ${TARGETS.map((t) => t.id).join(', ')}${C.reset}`);
       process.exit(1);
     }
-    const mode = MODES.find((m) => m.id === (flags.mode || 'natural').toLowerCase()) || MODES[0];
-    const scope = flags.scope === 'global' ? 'global' : 'project';
+    const scope = flags.scope || 'project';
+    if (flags.uninstall) {
+      uninstall({ target, scope, targetDir });
+      return;
+    }
+    const mode = MODES.find((m) => m.id === (flags.mode || 'natural').toLowerCase());
     await install({ target, scope, mode, includeMemory: !!flags.memory, targetDir, force: !!flags.force });
     return;
   }
 
-  console.log(`\n${C.bold}zero-chatter${C.reset} ${C.dim}v1.1.0 — Zero narration during work. Full reasoning. Clean results.${C.reset}\n`);
+  console.log(`\n${C.bold}zero-chatter${C.reset} ${C.dim}v1.2.0 — Zero narration during work. Full reasoning. Clean results.${C.reset}\n`);
   const target = await selectMenu('Which AI coding CLI / IDE are you using?', TARGETS);
   const scopeChoice = target.globalPath
     ? await selectMenu(`Install scope for ${target.label}:`, SCOPES)

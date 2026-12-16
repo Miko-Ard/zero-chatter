@@ -118,16 +118,17 @@ npx github:Miko-Ard/zero-chatter
 ```
 
 #### Choose Your Mode
-| Mode | Estimated Savings | Final Output Style | Best For |
+| Mode | Benchmarked Savings | Final Output Style | Best For |
 | :--- | :---: | :--- | :--- |
-| **`Natural`** *(Default / Recommended)* | **~15–30%** | Clean, natural, full answer (no `STATUS/VERIFY` box) | Daily coding, data analysis, reports, & general Q&A |
-| **`Ultra-Slim Receipt`** | **~20–37%** *(benchmarked)* | Compact 4-line `STATUS / CHANGED / VERIFY / RISK` receipt | Heavy coding sessions, CI/headless runs, tight token budgets |
+| **`Natural`** *(Default / Recommended)* | **-9.4% to -14.6% total** · **-12.4% to -31.9% context vol** | Clean, natural, full answer (no `STATUS/VERIFY` box) | Daily coding, data analysis, reports, & general Q&A |
+| **`Ultra-Slim Receipt`** | **-16.0% to -37.1% total** · **-32.8% to -37.6% context vol** | Compact 4-line `STATUS / CHANGED / VERIFY / RISK` receipt | Heavy coding sessions, CI/headless runs, tight token budgets |
 
-Or install non-interactively with flags:
+Or install / uninstall non-interactively with flags (uses managed blocks `<!-- zero-chatter:start -->` so your own rules are never duplicated or lost):
 ```bash
 npx github:Miko-Ard/zero-chatter --agent antigravity --mode natural               # clean natural output (default)
 npx github:Miko-Ard/zero-chatter --agent claude --mode ultra-slim --scope global  # max savings globally
-npx github:Miko-Ard/zero-chatter --agent codex --memory                           # project rules + docs/memory/
+npx github:Miko-Ard/zero-chatter --agent cursor                                   # installs .cursor/rules/zero-chatter.mdc
+npx github:Miko-Ard/zero-chatter --agent antigravity --uninstall                  # cleanly removes zero-chatter block
 ```
 
 | AI Coding Tool | Installed File | Scope |
@@ -135,7 +136,7 @@ npx github:Miko-Ard/zero-chatter --agent codex --memory                         
 | **Antigravity CLI / IDE** | `GEMINI.md` | CLI & IDE |
 | **Claude Code CLI** | `CLAUDE.md` | CLI |
 | **OpenAI Codex CLI** | `AGENTS.md` | CLI |
-| **Cursor IDE** | `.cursorrules` | IDE |
+| **Cursor IDE** | `.cursor/rules/zero-chatter.mdc` | IDE |
 | **Windsurf IDE** | `.windsurfrules` | IDE |
 | **Claude Desktop / Web** *(manual)* | Copy [`rules/antigravity-silent-rules.md`](./rules/antigravity-silent-rules.md) into **Project Instructions** or **Custom Instructions** | Desktop / Web App |
 
