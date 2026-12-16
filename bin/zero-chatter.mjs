@@ -24,8 +24,21 @@ const SCOPES = [
 ];
 
 const MODES = [
-  { id: 'rules', label: 'Rules only (Recommended — lightest, 201 words)' },
-  { id: 'memory', label: 'Rules + Markdown Memory Bridge (docs/memory/, for large repos / complex specs)' },
+  {
+    id: 'natural',
+    ruleFile: 'zero-chatter-natural.md',
+    label: 'Natural (Recommended · ~15–30% savings) — Silent work, clean natural final reply',
+  },
+  {
+    id: 'ultra-slim',
+    ruleFile: 'antigravity-silent-rules.md',
+    label: 'Ultra-Slim Receipt (Max savings · ~20–37% benchmarked) — Compact STATUS/VERIFY receipt',
+  },
+];
+
+const MEMORY_CHOICES = [
+  { id: 'no', label: 'No (Recommended — lightest for small & medium repos)' },
+  { id: 'yes', label: 'Yes — Add docs/memory/ (3 plain .md files for large repos / complex specs)' },
 ];
 
 const C = {
@@ -47,6 +60,7 @@ function parseFlags(argv) {
     else if (a === '--force') flags.force = true;
     else if (a === '--agent' && argv[i + 1]) { flags.agent = argv[++i]; }
     else if (a === '--scope' && argv[i + 1]) { flags.scope = argv[++i]; }
+    else if (a === '--mode' && argv[i + 1]) { flags.mode = argv[++i]; }
     else if (a === '--dir' && argv[i + 1]) { flags.dir = argv[++i]; }
   }
   return flags;
@@ -61,11 +75,12 @@ ${C.bold}Interactive TUI:${C.reset}
 
 ${C.bold}Non-interactive flags:${C.reset}
   --agent <antigravity|claude|codex|cursor|windsurf>
-  --scope <project|global>   Install in current folder only (default) or globally
-  --memory                   Also install docs/memory/ (3 plain Markdown files)
-  --dir <path>               Target project directory (default: current directory)
-  --force                    Overwrite existing rules file without prompting
-  -h, --help                 Show this help
+  --scope <project|global>        Install in current folder (default) or globally
+  --mode <natural|ultra-slim>     Output mode: natural (default) or ultra-slim receipt
+  --memory                        Also install docs/memory/ (3 plain Markdown files)
+  --dir <path>                    Target project directory (default: current directory)
+  --force                         Overwrite existing rules file without prompting
+  -h, --help                      Show this help
 `);
 }
 
@@ -115,8 +130,8 @@ function selectMenu(title, options) {
   });
 }
 
-async function install({ target, scope, includeMemory, targetDir, force }) {
-  const rulesSrc = fs.readFileSync(path.join(PKG_ROOT, 'rules', 'antigravity-silent-rules.md'), 'utf8').trimEnd();
+async function install({ target, scope, mode, includeMemory, targetDir, force }) {
+  const rulesSrc = fs.readFileSync(path.join(PKG_ROOT, 'rules', mode.ruleFile), 'utf8').trimEnd();
   const addendumSrc = fs.readFileSync(path.join(PKG_ROOT, 'obsidian-templates', 'OBSIDIAN-RULES-ADDENDUM.md'), 'utf8').trimEnd();
   const finalRules = includeMemory ? `${rulesSrc}\n\n${addendumSrc}\n` : `${rulesSrc}\n`;
 
@@ -133,8 +148,8 @@ async function install({ target, scope, includeMemory, targetDir, force }) {
       process.exit(1);
     }
     const action = await selectMenu(`${path.basename(destPath)} already exists at ${destPath}. What should we do?`, [
-      { id: 'append', label: 'Append zero-chatter rules to the end of existing file (Safe)' },
-      { id: 'overwrite', label: 'Overwrite existing file' },
+      { id: 'overwrite', label: 'Overwrite with selected zero-chatter mode' },
+      { id: 'append', label: 'Append zero-chatter rules to the end of existing file' },
       { id: 'cancel', label: 'Cancel' },
     ]);
     if (action.id === 'cancel') {
@@ -143,14 +158,14 @@ async function install({ target, scope, includeMemory, targetDir, force }) {
     }
     if (action.id === 'append') {
       fs.appendFileSync(destPath, `\n\n${finalRules}`, 'utf8');
-      console.log(`${C.green}✓${C.reset} Appended zero-chatter rules to ${C.bold}${destPath}${C.reset}`);
+      console.log(`${C.green}✓${C.reset} Appended zero-chatter (${mode.id}) rules to ${C.bold}${destPath}${C.reset}`);
     } else {
       fs.writeFileSync(destPath, finalRules, 'utf8');
-      console.log(`${C.green}✓${C.reset} Installed ${C.bold}${destPath}${C.reset}`);
+      console.log(`${C.green}✓${C.reset} Installed ${C.bold}${destPath}${C.reset} (${mode.id} mode)`);
     }
   } else {
     fs.writeFileSync(destPath, finalRules, 'utf8');
-    console.log(`${C.green}✓${C.reset} Installed ${C.bold}${destPath}${C.reset}`);
+    console.log(`${C.green}✓${C.reset} Installed ${C.bold}${destPath}${C.reset} (${mode.id} mode)`);
   }
 
   if (includeMemory) {
@@ -168,7 +183,7 @@ async function install({ target, scope, includeMemory, targetDir, force }) {
   }
 
   const scopeNote = isGlobal && target.globalPath ? 'globally (all sessions)' : 'in this project folder only';
-  console.log(`\n${C.green}${C.bold}Done!${C.reset} zero-chatter is active ${C.bold}${scopeNote}${C.reset} for ${C.bold}${target.label}${C.reset}.`);
+  console.log(`\n${C.green}${C.bold}Done!${C.reset} zero-chatter (${C.bold}${mode.id}${C.reset}) is active ${C.bold}${scopeNote}${C.reset} for ${C.bold}${target.label}${C.reset}.`);
   console.log(`${C.dim}Optional: for extra CLI log savings, install rtk-ai/rtk.${C.reset}\n`);
 }
 
@@ -187,18 +202,20 @@ async function main() {
       console.error(`${C.red}Unknown agent: ${flags.agent}${C.reset}`);
       process.exit(1);
     }
+    const mode = MODES.find((m) => m.id === (flags.mode || 'natural').toLowerCase()) || MODES[0];
     const scope = flags.scope === 'global' ? 'global' : 'project';
-    await install({ target, scope, includeMemory: !!flags.memory, targetDir, force: !!flags.force });
+    await install({ target, scope, mode, includeMemory: !!flags.memory, targetDir, force: !!flags.force });
     return;
   }
 
-  console.log(`\n${C.bold}zero-chatter${C.reset} ${C.dim}v1.0.0 — Zero narration. Full reasoning. Verified results.${C.reset}\n`);
+  console.log(`\n${C.bold}zero-chatter${C.reset} ${C.dim}v1.1.0 — Zero narration during work. Full reasoning. Clean results.${C.reset}\n`);
   const target = await selectMenu('Which AI coding CLI / IDE are you using?', TARGETS);
   const scopeChoice = target.globalPath
     ? await selectMenu(`Install scope for ${target.label}:`, SCOPES)
     : { id: 'project' };
-  const mode = await selectMenu('Choose installation profile:', MODES);
-  await install({ target, scope: scopeChoice.id, includeMemory: mode.id === 'memory', targetDir, force: !!flags.force });
+  const mode = await selectMenu('Choose output mode:', MODES);
+  const memChoice = await selectMenu('Add optional Markdown Memory Bridge (docs/memory/)?', MEMORY_CHOICES);
+  await install({ target, scope: scopeChoice.id, mode, includeMemory: memChoice.id === 'yes', targetDir, force: !!flags.force });
 }
 
 main().catch((err) => {

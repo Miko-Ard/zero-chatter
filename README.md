@@ -111,17 +111,23 @@ Tested directly against Roblox Studio via MCP on two real-world workloads:
 ## Quick Start
 
 ### 1. One-Command Interactive Installer (Recommended)
-Run this inside your project root to launch the interactive arrow-key TUI (`↑/↓` + `Enter`) and automatically install the right rules file for your AI coding CLI or IDE (zero dependencies):
+Run this inside your project root to launch the interactive arrow-key TUI (`↑/↓` + `Enter`) — choose your **AI Tool**, **Scope (Project vs Global)**, **Output Mode**, and **Optional Memory Bridge**:
 
 ```bash
 npx github:Miko-Ard/zero-chatter
 ```
 
+#### Choose Your Mode
+| Mode | Estimated Savings | Final Output Style | Best For |
+| :--- | :---: | :--- | :--- |
+| **`Natural`** *(Default / Recommended)* | **~15–30%** | Clean, natural, full answer (no `STATUS/VERIFY` box) | Daily coding, data analysis, reports, & general Q&A |
+| **`Ultra-Slim Receipt`** | **~20–37%** *(benchmarked)* | Compact 4-line `STATUS / CHANGED / VERIFY / RISK` receipt | Heavy coding sessions, CI/headless runs, tight token budgets |
+
 Or install non-interactively with flags:
 ```bash
-npx github:Miko-Ard/zero-chatter --agent antigravity           # installs GEMINI.md
-npx github:Miko-Ard/zero-chatter --agent claude                # installs CLAUDE.md
-npx github:Miko-Ard/zero-chatter --agent codex --memory        # installs AGENTS.md + docs/memory/
+npx github:Miko-Ard/zero-chatter --agent antigravity --mode natural               # clean natural output (default)
+npx github:Miko-Ard/zero-chatter --agent claude --mode ultra-slim --scope global  # max savings globally
+npx github:Miko-Ard/zero-chatter --agent codex --memory                           # project rules + docs/memory/
 ```
 
 | AI Coding Tool | Installed File | Scope |

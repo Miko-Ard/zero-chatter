@@ -1,6 +1,6 @@
 {
   "name": "zero-chatter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Interactive installer for zero-chatter silent execution rules and optional Markdown memory bridge across AI coding CLIs and IDEs.",
   "type": "module",
   "bin": {
