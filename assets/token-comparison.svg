@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0E0E"/>
+      <stop offset="100%" stop-color="#161316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.18" r="0.45">
+      <stop offset="0%" stop-color="#FE2E4B" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#3A101A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0F0E0E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- Header -->
+  <text x="96" y="96" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14" letter-spacing="2">BENCHMARK · TOTAL TOKENS (MEDIAN)</text>
+  <text x="96" y="152" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="300" font-size="50" letter-spacing="-1">Token usage across controlled tasks</text>
+  <text x="96" y="190" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-weight="400" font-size="22">Node.js / TypeScript pilot · 36 runs · n=3 per task/configuration</text>
+
+  <!-- Legend -->
+  <rect x="96" y="228" width="14" height="14" rx="3" fill="#FFFFFF"/>
+  <text x="120" y="240" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="16">Baseline</text>
+
+  <rect x="240" y="228" width="14" height="14" rx="3" fill="#8C8689"/>
+  <text x="264" y="240" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Rules</text>
+
+  <rect x="370" y="228" width="14" height="14" rx="3" fill="#FE2E4B"/>
+  <text x="394" y="240" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="16">Rules + RTK</text>
+
+  <rect x="546" y="228" width="14" height="14" rx="3" fill="#4B4A4B" stroke="#777174" stroke-width="1"/>
+  <text x="570" y="240" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Rules + Obsidian</text>
+
+  <!-- Main Smoked-Glass Panel -->
+  <rect x="96" y="272" width="1408" height="608" rx="24" fill="#1D1A1D" fill-opacity="0.65" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- Grid scale: max = 65000, bar x0 = 370, maxW = 900 -->
+  <!-- T1 Group -->
+  <text x="136" y="330" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="16" font-weight="600">T1</text>
+  <text x="172" y="330" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="18">Noisy Bugfix</text>
+
+  <text x="350" y="366" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Baseline</text>
+  <rect x="370" y="349" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="349" width="717.6" height="22" rx="6" fill="#FFFFFF"/>
+  <text x="1102" y="365" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">51,828</text>
+
+  <text x="350" y="400" text-anchor="end" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Rules</text>
+  <rect x="370" y="383" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="383" width="568.4" height="22" rx="6" fill="#8C8689"/>
+  <text x="952" y="399" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">41,054 (-20.8%)</text>
+
+  <text x="350" y="434" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Rules + RTK</text>
+  <rect x="370" y="417" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="417" width="552.3" height="22" rx="6" fill="#FE2E4B"/>
+  <text x="936" y="433" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">39,886 (-23.0%)</text>
+
+  <text x="350" y="468" text-anchor="end" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Rules + Obsidian</text>
+  <rect x="370" y="451" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="451" width="650.6" height="22" rx="6" fill="#4B4A4B" stroke="#777174" stroke-width="1"/>
+  <text x="1034" y="467" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">46,988 (-9.3%)</text>
+
+  <line x1="136" y1="494" x2="1464" y2="494" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- T2 Group -->
+  <text x="136" y="530" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="16" font-weight="600">T2</text>
+  <text x="172" y="530" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="18">Multi-file</text>
+
+  <text x="350" y="566" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Baseline</text>
+  <rect x="370" y="549" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="549" width="838.3" height="22" rx="6" fill="#FFFFFF"/>
+  <text x="1222" y="565" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">60,546</text>
+
+  <text x="350" y="600" text-anchor="end" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Rules</text>
+  <rect x="370" y="583" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="583" width="621.9" height="22" rx="6" fill="#8C8689"/>
+  <text x="1006" y="599" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">44,915 (-25.8%)</text>
+
+  <text x="350" y="634" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Rules + RTK</text>
+  <rect x="370" y="617" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="617" width="577.6" height="22" rx="6" fill="#FE2E4B"/>
+  <text x="962" y="633" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">41,715 (-31.1%)</text>
+
+  <text x="350" y="668" text-anchor="end" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Rules + Obsidian</text>
+  <rect x="370" y="651" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="651" width="838.5" height="22" rx="6" fill="#4B4A4B" stroke="#777174" stroke-width="1"/>
+  <text x="1222" y="667" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">60,561 (+0.0%)</text>
+
+  <line x1="136" y1="694" x2="1464" y2="694" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- T3 Group -->
+  <text x="136" y="730" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="16" font-weight="600">T3</text>
+  <text x="172" y="730" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="18">Safe Refactor</text>
+
+  <text x="350" y="766" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Baseline</text>
+  <rect x="370" y="749" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="749" width="436.3" height="22" rx="6" fill="#FFFFFF"/>
+  <text x="820" y="765" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">31,511</text>
+
+  <text x="350" y="800" text-anchor="end" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Rules</text>
+  <rect x="370" y="783" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="783" width="397.1" height="22" rx="6" fill="#8C8689"/>
+  <text x="781" y="799" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">28,683 (-9.0%)</text>
+
+  <text x="350" y="834" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Rules + RTK</text>
+  <rect x="370" y="817" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="817" width="347.3" height="22" rx="6" fill="#FE2E4B"/>
+  <text x="731" y="833" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">25,080 (-20.4%)</text>
+
+  <text x="350" y="868" text-anchor="end" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Rules + Obsidian</text>
+  <rect x="370" y="851" width="900" height="22" rx="6" fill="#292529"/>
+  <rect x="370" y="851" width="465.5" height="22" rx="6" fill="#4B4A4B" stroke="#777174" stroke-width="1"/>
+  <text x="849" y="867" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="15">33,619 (+6.7%)</text>
+
+  <!-- Footnote -->
+  <text x="96" y="924" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">Values shown are the reported median total token counts in benchmarks/results.csv (input + output; all 36 runs PASS).</text>
+  <text x="96" y="948" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">Percentage deltas are calculated programmatically relative to each task's Baseline median.</text>
+</svg>

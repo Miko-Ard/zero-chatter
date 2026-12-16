@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0E0E"/>
+      <stop offset="100%" stop-color="#161316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.24" r="0.45">
+      <stop offset="0%" stop-color="#FE2E4B" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#3A101A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0F0E0E" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#777174"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- Header -->
+  <text x="96" y="104" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14" letter-spacing="2">METHODOLOGY · CONTROLLED PROTOCOL</text>
+  <text x="96" y="160" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="300" font-size="50" letter-spacing="-1">A controlled comparison, not a vibe check</text>
+
+  <!-- Restrained summary metric -->
+  <rect x="1230" y="114" width="274" height="54" rx="14" fill="#1D1A1D" fill-opacity="0.8" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <circle cx="1256" cy="141" r="4" fill="#FE2E4B"/>
+  <text x="1272" y="146" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">43 controlled runs</text>
+
+  <!-- 5-Step Pipeline -->
+  <g font-family="Manrope, Inter, sans-serif">
+    <!-- Step 1 -->
+    <rect x="96" y="256" width="250" height="230" rx="20" fill="#1D1A1D" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="124" y="300" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">01 · INPUT</text>
+    <text x="124" y="346" fill="#FFFFFF" font-size="24" font-weight="500">Same prompt</text>
+    <text x="124" y="388" fill="#BDB8BA" font-size="16">Identical task prompt</text>
+    <text x="124" y="412" fill="#BDB8BA" font-size="16">extracted verbatim</text>
+    <text x="124" y="436" fill="#BDB8BA" font-size="16">across every run.</text>
+
+    <line x1="346" y1="371" x2="380" y2="371" stroke="#777174" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Step 2 -->
+    <rect x="388" y="256" width="250" height="230" rx="20" fill="#1D1A1D" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="416" y="300" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">02 · ISOLATION</text>
+    <text x="416" y="346" fill="#FFFFFF" font-size="24" font-weight="500">Fresh isolated</text>
+    <text x="416" y="376" fill="#FFFFFF" font-size="24" font-weight="500">session</text>
+    <text x="416" y="416" fill="#BDB8BA" font-size="16">Clean git reset + new</text>
+    <text x="416" y="440" fill="#BDB8BA" font-size="16">headless CLI session.</text>
+
+    <line x1="638" y1="371" x2="672" y2="371" stroke="#777174" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Step 3 -->
+    <rect x="680" y="256" width="250" height="230" rx="20" fill="#1D1A1D" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="708" y="300" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">03 · CONTROL</text>
+    <text x="708" y="346" fill="#FFFFFF" font-size="24" font-weight="500">Locked model</text>
+    <text x="708" y="376" fill="#FFFFFF" font-size="24" font-weight="500">&amp; effort</text>
+    <text x="708" y="416" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">gemini-4-hydrogen-medium</text>
+    <text x="708" y="440" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">--effort medium</text>
+
+    <line x1="930" y1="371" x2="964" y2="371" stroke="#777174" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Step 4 -->
+    <rect x="972" y="256" width="250" height="230" rx="20" fill="#1D1A1D" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.14"/>
+    <text x="1000" y="300" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">04 · EXECUTION</text>
+    <text x="1000" y="346" fill="#FFFFFF" font-size="24" font-weight="500">Run</text>
+    <text x="1000" y="376" fill="#FFFFFF" font-size="24" font-weight="500">configuration</text>
+    <text x="1000" y="416" fill="#BDB8BA" font-size="16">Baseline, Rules,</text>
+    <text x="1000" y="440" fill="#BDB8BA" font-size="16">Rules+RTK, or Obsidian.</text>
+
+    <line x1="1222" y1="371" x2="1256" y2="371" stroke="#777174" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- Step 5 -->
+    <rect x="1264" y="256" width="240" height="230" rx="20" fill="#1D1A1D" fill-opacity="0.7" stroke="#FE2E4B" stroke-opacity="0.45"/>
+    <text x="1292" y="300" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">05 · AUDIT</text>
+    <text x="1292" y="346" fill="#FFFFFF" font-size="24" font-weight="500">Automated</text>
+    <text x="1292" y="376" fill="#FFFFFF" font-size="24" font-weight="500">verification</text>
+    <text x="1292" y="416" fill="#BDB8BA" font-size="16">Independent test</text>
+    <text x="1292" y="440" fill="#BDB8BA" font-size="16">suite &amp; Luau audit.</text>
+  </g>
+
+  <!-- Split Benchmark Families -->
+  <rect x="96" y="544" width="684" height="210" rx="20" fill="#1D1A1D" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="128" y="592" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">SUITE A · 36 RUNS</text>
+  <text x="128" y="632" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="24" font-weight="500">Node.js / TypeScript Pilot</text>
+  <text x="128" y="672" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="17">4 configurations × 3 tasks (T1, T2, T3) × n=3 repetitions.</text>
+  <text x="128" y="702" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">Headless Antigravity CLI · Summarized with median &amp; range</text>
+
+  <rect x="820" y="544" width="684" height="210" rx="20" fill="#1D1A1D" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="852" y="592" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">SUITE B · 7 RUNS</text>
+  <text x="852" y="632" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="24" font-weight="500">Roblox Studio MCP Stress Test</text>
+  <text x="852" y="672" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="17">RBX-T1 (3D procedural model) &amp; RBX-T2 (1,114-script game).</text>
+  <text x="852" y="702" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">Verified via Edit-mode Luau assertions &amp; console audit</text>
+
+  <!-- Footer -->
+  <text x="96" y="838" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">ZERO CHATTER · HEADLESS ANTIGRAVITY ENVIRONMENT · REPRODUCIBLE VIA BENCHMARKS/PROTOCOL.MD</text>
+</svg>

@@ -31,7 +31,7 @@ AI coding agents burn tokens in three predictable ways:
 ## Core Concept & 3-Layer Architecture
 
 <p align="center">
-  <img src="./assets/architecture.jpg" alt="zero-chatter 3-Layer Architecture" width="100%" />
+  <img src="./assets/architecture.svg" alt="zero-chatter — A quieter execution stack" width="100%" />
 </p>
 
 | Layer | Component | What It Does | When to Use |
@@ -58,6 +58,14 @@ NOTE: <optional, max 1 line next step if needed>
 All benchmarks were executed headlessly via `agy -p --output-format json` in fresh, isolated sessions with locked model (`gemini-4-hydrogen-medium`, `--effort medium`), identical prompts, and automated verification.
 
 ### 1. Performance & Accuracy — Node.js/TypeScript Pilot (36 Runs, `n=3` Median & Range)
+
+<p align="center">
+  <img src="./assets/token-comparison.svg" alt="Token usage across controlled tasks" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/execution-time.svg" alt="Less waiting between prompt and result" width="100%" />
+</p>
 
 Tested on a 25-file TypeScript service (`order-ledger-sandbox`, 11 unit tests + noisy diagnostic script).
 
@@ -110,6 +118,10 @@ Tested directly against Roblox Studio via MCP on two real-world workloads:
 
 ## Quick Start
 
+<p align="center">
+  <img src="./assets/quick-start.svg" alt="Quick-start workflow" width="100%" />
+</p>
+
 ### 1. One-Command Interactive Installer (Recommended)
 Run this inside your project root to launch the interactive arrow-key TUI (`↑/↓` + `Enter`) — choose your **AI Tool**, **Scope (Project vs Global)**, **Output Mode**, and **Optional Memory Bridge**:
 
@@ -158,6 +170,14 @@ No Obsidian app needed — copy [`obsidian-templates/`](./obsidian-templates/) t
 ---
 
 ## Interactive Local Dashboards
+
+<p align="center">
+  <img src="./assets/dashboard-preview.png" alt="Explore the benchmark data" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/before-after.png" alt="Authentic run comparison" width="100%" />
+</p>
 
 Explore every raw session, token breakdown (`input`, `cached`, `output`, `thinking`), median, and range directly in your browser (zero server required):
 * **Node.js/TS Pilot Dashboard (36 runs):** [`benchmarks/dashboard/index.html`](./benchmarks/dashboard/index.html)

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0E0E"/>
+      <stop offset="100%" stop-color="#161316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.84" cy="0.22" r="0.45">
+      <stop offset="0%" stop-color="#FE2E4B" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#3A101A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0F0E0E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <text x="96" y="96" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14" letter-spacing="2">TELEMETRY · COMPONENT BREAKDOWN</text>
+  <text x="96" y="152" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="300" font-size="48" letter-spacing="-1">Where tokens actually go (T2 Multi-file)</text>
+  <text x="96" y="190" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="21">Median component counts per session · benchmarks/results.csv (n=3)</text>
+
+  <!-- Legend -->
+  <rect x="96" y="226" width="14" height="14" rx="3" fill="#FFFFFF"/>
+  <text x="120" y="238" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Uncached Input</text>
+  <rect x="280" y="226" width="14" height="14" rx="3" fill="#4B4A4B" stroke="#777174"/>
+  <text x="304" y="238" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Cached Input</text>
+  <rect x="448" y="226" width="14" height="14" rx="3" fill="#FE2E4B"/>
+  <text x="472" y="238" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="15">Output</text>
+  <rect x="572" y="226" width="14" height="14" rx="3" fill="#FF788B"/>
+  <text x="596" y="238" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="15">Thinking</text>
+
+  <rect x="96" y="270" width="1408" height="490" rx="24" fill="#1D1A1D" fill-opacity="0.65" stroke="#FFFFFF" stroke-opacity="0.14"/>
+
+  <!-- Scale: max = 210,000, x0 = 330, maxW = 920 (1 token = 0.00438px) -->
+  <!-- Baseline: in=52244 (229px), cache=139655 (612px), out=8574 (38px), think=4263 (19px) -> sum=204736 -->
+  <text x="310" y="366" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="500">Baseline</text>
+  <rect x="330" y="344" width="920" height="32" rx="6" fill="#292529"/>
+  <rect x="330" y="344" width="229" height="32" rx="4" fill="#FFFFFF"/>
+  <rect x="561" y="344" width="612" height="32" rx="2" fill="#4B4A4B" stroke="#777174"/>
+  <rect x="1175" y="344" width="38" height="32" rx="2" fill="#FE2E4B"/>
+  <rect x="1215" y="344" width="19" height="32" rx="4" fill="#FF788B"/>
+  <text x="330" y="400" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">in 52,244 · cache 139,655 · out 8,574 · think 4,263</text>
+
+  <!-- Rules: in=37632 (165px), cache=91833 (402px), out=6760 (30px), think=3448 (15px) -->
+  <text x="310" y="476" text-anchor="end" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="500">Rules</text>
+  <rect x="330" y="454" width="920" height="32" rx="6" fill="#292529"/>
+  <rect x="330" y="454" width="165" height="32" rx="4" fill="#FFFFFF"/>
+  <rect x="497" y="454" width="402" height="32" rx="2" fill="#4B4A4B" stroke="#777174"/>
+  <rect x="901" y="454" width="30" height="32" rx="2" fill="#FE2E4B"/>
+  <rect x="933" y="454" width="15" height="32" rx="4" fill="#FF788B"/>
+  <text x="330" y="510" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">in 37,632 · cache 91,833 (-34.2%) · out 6,760 (-21.2%) · think 3,448</text>
+
+  <!-- Rules + RTK: in=35111 (154px), cache=106250 (465px), out=6993 (31px), think=3409 (15px) -->
+  <text x="310" y="586" text-anchor="end" fill="#FF788B" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="500">Rules + RTK</text>
+  <rect x="330" y="564" width="920" height="32" rx="6" fill="#292529"/>
+  <rect x="330" y="564" width="154" height="32" rx="4" fill="#FFFFFF"/>
+  <rect x="486" y="564" width="465" height="32" rx="2" fill="#4B4A4B" stroke="#777174"/>
+  <rect x="953" y="564" width="31" height="32" rx="2" fill="#FE2E4B"/>
+  <rect x="986" y="564" width="15" height="32" rx="4" fill="#FF788B"/>
+  <text x="330" y="620" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">in 35,111 (-32.8%) · cache 106,250 · out 6,993 · think 3,409</text>
+
+  <!-- Rules + Obsidian: in=53752 (235px), cache=121170 (531px), out=7359 (32px), think=3252 (14px) -->
+  <text x="310" y="696" text-anchor="end" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="17" font-weight="500">Rules + Obsidian</text>
+  <rect x="330" y="674" width="920" height="32" rx="6" fill="#292529"/>
+  <rect x="330" y="674" width="235" height="32" rx="4" fill="#FFFFFF"/>
+  <rect x="567" y="674" width="531" height="32" rx="2" fill="#4B4A4B" stroke="#777174"/>
+  <rect x="1100" y="674" width="32" height="32" rx="2" fill="#FE2E4B"/>
+  <rect x="1134" y="674" width="14" height="32" rx="4" fill="#FF788B"/>
+  <text x="330" y="730" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">in 53,752 · cache 121,170 · out 7,359 · think 3,252</text>
+
+  <text x="96" y="818" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">Cached input dominates context volume; Rules &amp; RTK shrink both uncached and cached reads while keeping thinking active.</text>
+</svg>

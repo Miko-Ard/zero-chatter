@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0E0E"/>
+      <stop offset="60%" stop-color="#161316"/>
+      <stop offset="100%" stop-color="#1A0D11"/>
+    </linearGradient>
+    <radialGradient id="crimsonWash" cx="0.78" cy="0.48" r="0.45">
+      <stop offset="0%" stop-color="#FE2E4B" stop-opacity="0.16"/>
+      <stop offset="45%" stop-color="#3A101A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0F0E0E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="panelGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221E22" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#161316" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="rimLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FE2E4B" stop-opacity="0.24"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#777174"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#FE2E4B"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect width="1600" height="900" fill="url(#crimsonWash)"/>
+
+  <!-- Header -->
+  <text x="96" y="108" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14" letter-spacing="2">ARCHITECTURE · THREE-LAYER STACK</text>
+  <text x="96" y="166" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="300" font-size="52" letter-spacing="-1">A quieter execution stack</text>
+  <line x1="96" y1="196" x2="1504" y2="196" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+
+  <!-- Left: AI Coding Agent -->
+  <rect x="96" y="340" width="290" height="240" rx="24" fill="url(#panelGlass)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+  <rect x="96" y="340" width="290" height="1" fill="url(#rimLight)"/>
+  <text x="128" y="392" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13" letter-spacing="1.5">INPUT · CLIENT</text>
+  <text x="128" y="438" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="400" font-size="28">AI Coding Agent</text>
+  <text x="128" y="476" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-weight="400" font-size="17">Antigravity CLI, Claude Code,</text>
+  <text x="128" y="502" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-weight="400" font-size="17">Codex CLI, Cursor, Windsurf</text>
+  <text x="128" y="548" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">USER PROMPT + TOOLS</text>
+
+  <!-- Connectors Left -> Stack -->
+  <path d="M 386 460 L 446 460 L 446 300 L 502 300" fill="none" stroke="#FE2E4B" stroke-opacity="0.7" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <path d="M 386 460 L 502 460" fill="none" stroke="#777174" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+  <path d="M 386 460 L 446 460 L 446 620 L 502 620" fill="none" stroke="#777174" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#arrow)"/>
+
+  <!-- Center Stack: 3 Layers -->
+  <!-- Layer 1: Behavioral Rules (Core) -->
+  <rect x="512" y="232" width="540" height="136" rx="20" fill="url(#panelGlass)" stroke="#FE2E4B" stroke-opacity="0.45" stroke-width="1"/>
+  <rect x="536" y="258" width="94" height="24" rx="12" fill="#FE2E4B" fill-opacity="0.16" stroke="#FE2E4B" stroke-opacity="0.5"/>
+  <text x="583" y="274" text-anchor="middle" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="11" letter-spacing="1">CORE · 01</text>
+  <text x="646" y="276" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="500" font-size="24">Behavioral Rules</text>
+  <text x="536" y="314" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Core behavior: silent mid-turn execution, parallel read batching,</text>
+  <text x="536" y="338" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">1-line safety guardrail, and verifiable output discipline.</text>
+  <text x="1028" y="274" text-anchor="end" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="12">ALWAYS-ON</text>
+
+  <!-- Layer 2: RTK (Optional) -->
+  <rect x="512" y="392" width="540" height="136" rx="20" fill="url(#panelGlass)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+  <rect x="536" y="418" width="114" height="24" rx="12" fill="#4B4A4B" fill-opacity="0.35" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <text x="593" y="434" text-anchor="middle" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="11" letter-spacing="1">OPT · 02</text>
+  <text x="666" y="436" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="500" font-size="24">RTK</text>
+  <text x="536" y="474" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Optional terminal compression: filters noisy git, test, and build</text>
+  <text x="536" y="498" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">logs before they enter context with zero MCP schema overhead.</text>
+  <text x="1028" y="434" text-anchor="end" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="12">OPTIONAL</text>
+
+  <!-- Layer 3: Memory Bridge (Optional) -->
+  <rect x="512" y="552" width="540" height="136" rx="20" fill="url(#panelGlass)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+  <rect x="536" y="578" width="114" height="24" rx="12" fill="#4B4A4B" fill-opacity="0.35" stroke="#FFFFFF" stroke-opacity="0.16"/>
+  <text x="593" y="594" text-anchor="middle" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="11" letter-spacing="1">OPT · 03</text>
+  <text x="666" y="596" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="500" font-size="24">Memory Bridge</text>
+  <text x="536" y="634" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Optional Markdown memory: 3 plain .md files in docs/memory/ for</text>
+  <text x="536" y="658" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">large repos and multi-part specs (works with or without Obsidian).</text>
+  <text x="1028" y="594" text-anchor="end" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="12">OPTIONAL</text>
+
+  <!-- Connectors Stack -> Output -->
+  <path d="M 1052 300 L 1112 300 L 1112 460 L 1166 460" fill="none" stroke="#FE2E4B" stroke-opacity="0.7" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <path d="M 1052 460 L 1166 460" fill="none" stroke="#777174" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M 1052 620 L 1112 620 L 1112 460 L 1166 460" fill="none" stroke="#777174" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- Right: Verifiable Receipt -->
+  <rect x="1176" y="310" width="328" height="300" rx="24" fill="url(#panelGlass)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="1214" cy="356" r="5" fill="#FE2E4B"/>
+  <text x="1230" y="361" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13" letter-spacing="1.5">OUTPUT · VERIFIED</text>
+  <text x="1208" y="406" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="400" font-size="28">Verifiable receipt</text>
+  <line x1="1208" y1="428" x2="1472" y2="428" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+
+  <rect x="1208" y="448" width="264" height="128" rx="14" fill="#0F0E0E" fill-opacity="0.85" stroke="#FFFFFF" stroke-opacity="0.1"/>
+  <text x="1226" y="478" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">STATUS:  DONE</text>
+  <text x="1226" y="504" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">CHANGED: 2 files</text>
+  <text x="1226" y="530" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">VERIFY:  npm test -&gt; PASS</text>
+  <text x="1226" y="556" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14">RISK:    none</text>
+
+  <!-- Footer -->
+  <line x1="96" y1="814" x2="1504" y2="814" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
+  <text x="96" y="846" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">ZERO CHATTER · LESS NOISE. MORE SIGNAL.</text>
+  <text x="1504" y="846" text-anchor="end" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">Natural mode omits receipt box while keeping verification</text>
+</svg>

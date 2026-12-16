@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0E0E"/>
+      <stop offset="100%" stop-color="#161316"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.5" r="0.45">
+      <stop offset="0%" stop-color="#FE2E4B" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#3A101A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0F0E0E" stop-opacity="0"/>
+    </radialGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#777174"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <text x="96" y="108" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="14" letter-spacing="2">WORKFLOW · QUICK START</text>
+  <text x="96" y="164" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-weight="300" font-size="50" letter-spacing="-1">Up and running in one command</text>
+  <line x1="96" y1="196" x2="1504" y2="196" stroke="#FFFFFF" stroke-opacity="0.1"/>
+
+  <!-- Step 1: Install -->
+  <rect x="96" y="254" width="320" height="430" rx="22" fill="#1D1A1D" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="128" y="302" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">STEP 01</text>
+  <text x="128" y="346" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="28" font-weight="500">Install</text>
+  <text x="128" y="390" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Run the interactive TUI</text>
+  <text x="128" y="414" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">installer in your project:</text>
+  <rect x="128" y="448" width="256" height="62" rx="12" fill="#0F0E0E" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="144" y="484" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">npx github:Miko-Ard/</text>
+  <text x="144" y="502" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">zero-chatter</text>
+  <text x="128" y="646" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="12">ZERO DEPENDENCIES</text>
+
+  <line x1="416" y1="469" x2="452" y2="469" stroke="#777174" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 2: Choose your agent -->
+  <rect x="460" y="254" width="320" height="430" rx="22" fill="#1D1A1D" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="492" y="302" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">STEP 02</text>
+  <text x="492" y="346" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="28" font-weight="500">Choose your agent</text>
+  <text x="492" y="390" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Writes the native rules file</text>
+  <text x="492" y="414" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">for your CLI or IDE:</text>
+  <g font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13" fill="#BDB8BA">
+    <text x="492" y="464">• Antigravity  GEMINI.md</text>
+    <text x="492" y="494">• Claude Code  CLAUDE.md</text>
+    <text x="492" y="524">• Codex CLI    AGENTS.md</text>
+    <text x="492" y="554">• Cursor       .cursor/rules/</text>
+    <text x="492" y="584">• Windsurf     .windsurfrules</text>
+  </g>
+  <text x="492" y="646" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="12">PROJECT OR GLOBAL SCOPE</text>
+
+  <line x1="780" y1="469" x2="816" y2="469" stroke="#777174" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 3: Run your task -->
+  <rect x="824" y="254" width="320" height="430" rx="22" fill="#1D1A1D" fill-opacity="0.7" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="856" y="302" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">STEP 03</text>
+  <text x="856" y="346" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="28" font-weight="500">Run your task</text>
+  <text x="856" y="390" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">The agent executes quietly</text>
+  <text x="856" y="414" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">with full internal thinking:</text>
+  <g font-family="Manrope, Inter, sans-serif" font-size="15" fill="#BDB8BA">
+    <text x="856" y="466">1. Parallel read batching</text>
+    <text x="856" y="498">2. Zero mid-turn chatter</text>
+    <text x="856" y="530">3. 1-line risk guardrail</text>
+    <text x="856" y="562">4. Objective verification</text>
+  </g>
+  <text x="856" y="646" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="12">NATURAL OR ULTRA-SLIM</text>
+
+  <line x1="1144" y1="469" x2="1180" y2="469" stroke="#777174" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Step 4: Inspect the receipt -->
+  <rect x="1188" y="254" width="316" height="430" rx="22" fill="#1D1A1D" fill-opacity="0.76" stroke="#FE2E4B" stroke-opacity="0.5"/>
+  <text x="1220" y="302" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">STEP 04</text>
+  <text x="1220" y="346" fill="#FFFFFF" font-family="Manrope, Inter, sans-serif" font-size="28" font-weight="500">Inspect the receipt</text>
+  <text x="1220" y="390" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">Verify exact changes and</text>
+  <text x="1220" y="414" fill="#BDB8BA" font-family="Manrope, Inter, sans-serif" font-size="16">test output at a glance:</text>
+
+  <rect x="1220" y="448" width="252" height="140" rx="12" fill="#0F0E0E" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <text x="1238" y="480" fill="#FFFFFF" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">STATUS:  DONE</text>
+  <text x="1238" y="508" fill="#BDB8BA" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">CHANGED: ...</text>
+  <text x="1238" y="536" fill="#FF788B" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">VERIFY:  ...</text>
+  <text x="1238" y="564" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">RISK:    none</text>
+
+  <text x="1220" y="646" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="12">ULTRA-SLIM RECEIPT MODE</text>
+
+  <text x="96" y="800" fill="#777174" font-family="IBM Plex Mono, Geist Mono, monospace" font-size="13">Claude Desktop / Web: manual copy of rules into Project or Custom Instructions.</text>
+</svg>
