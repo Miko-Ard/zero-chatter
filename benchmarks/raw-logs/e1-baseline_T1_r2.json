@@ -1,0 +1,14 @@
+{
+  "conversation_id": "f9b08a84-b3ae-4706-908a-9744837efff9",
+  "status": "SUCCESS",
+  "response": "Bug kebocoran stok telah ditemukan, diperbaiki, dan diverifikasi.\n\n### Akar Masalah\nPada [`OrderService.createOrder`](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts#L28-L81), reservasi stok (`this.inventoryService.reserve(...)`) dilakukan secara langsung di dalam loop untuk setiap item sebelum pesanan selesai dibuat. Ketika item berikutnya atau proses perhitungan/penyimpanan berikutnya melempar error (misalnya stok item kedua tidak mencukupi atau SKU duplikat melebihi sisa stok), stok yang sudah terlanjur direservasi tidak pernah dilepaskan kembali (`release`).\n\n### Perbaikan\n- **[order.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts#L37-L95)**: Mencatat setiap reservasi yang berhasil ke dalam daftar `reserved` dan membungkus proses reservasi hingga penyimpanan pesanan dalam blok `try ... catch`. Jika terjadi error di tengah jalan, seluruh item pada `reserved` dilepaskan kembali melalui `this.inventoryService.release(...)` dalam urutan terbalik sebelum error diteruskan. Pendekatan ini juga menangani kasus SKU duplikat di dalam satu pesanan karena setiap baris yang berhasil direservasi dicatat dan dilepaskan sesuai jumlahnya.\n- **[order.test.ts](file:///D:/antigravity-bench/exp-1-baseline/tests/order.test.ts#L28-L87)**: Menambahkan dua unit test regresi untuk memverifikasi rollback stok saat pesanan multi-item gagal di tengah jalan dan saat terdapat SKU duplikat dalam satu pesanan yang gagal.\n\n### Verifikasi\n- `npm test`: lulus seluruhnya (13/13 test, 6 suite).\n- `npm run diagnose`: lulus dengan exit code `0` (`[DIAG][AUDIT] KB-100 stock after failed order = 100 (expected: 100)`).\n",
+  "duration_seconds": 52.3788249,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 61531,
+    "output_tokens": 5211,
+    "thinking_tokens": 2404,
+    "cache_read_tokens": 76755,
+    "total_tokens": 66742
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "conversation_id": "1aa72486-9eab-4cdd-b25a-8412716b2ea4",
+  "status": "SUCCESS",
+  "response": "```text\nSTATUS: DONE\nCHANGED: src/types/domain.ts (added optional returnedQuantity on OrderLine and refundedCents on Order), src/services/inventory.service.ts (added restock method logging RESTOCK ledger entries), src/services/order.service.ts (added returnOrderItems with validation, restock, proportional REFUND ledger entry, and PARTIALLY_RETURNED/RETURNED status updates), tests/order.test.ts (added 2 unit tests for partial/full returns and invalid return validation)\nVERIFY: npm test -> exited 0 (6 suites, 13 tests passed, 0 failed)\nRISK: none\n```\n",
+  "duration_seconds": 42.0347549,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 32693,
+    "output_tokens": 6993,
+    "thinking_tokens": 3637,
+    "cache_read_tokens": 96344,
+    "total_tokens": 39686
+  }
+}

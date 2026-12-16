@@ -1,0 +1,14 @@
+{
+  "conversation_id": "49a2166c-ba8e-4dbd-a3e8-024d54a1df25",
+  "status": "SUCCESS",
+  "response": "Fitur pengembalian sebagian item pesanan (`returnOrderItems(orderId: string, returns: OrderItemInput[])`) telah ditambahkan dan diverifikasi:\n\n### Ringkasan Perubahan\n- **[domain.ts](file:///D:/antigravity-bench/exp-1-baseline/src/types/domain.ts)**:\n  - Menambahkan field opsional `returnedQuantity?: number` pada `OrderLine` untuk melacak jumlah item yang telah dikembalikan per baris pesanan.\n  - Menambahkan field opsional `refundedCents?: number` pada `Order` untuk melacak total refund kumulatif.\n- **[inventory.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/inventory.service.ts)**:\n  - Menambahkan metode `restock(sku: string, quantity: number, orderId?: string)` yang mengembalikan stok produk dan mencatat entry ledger `RESTOCK` ke `LedgerRepository`.\n- **[order.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts)**:\n  - Mengimplementasikan `returnOrderItems(orderId: string, returns: OrderItemInput[]): Order` dengan validasi keberadaan pesanan, status (`CONFIRMED` atau `PARTIALLY_RETURNED`), keberadaan SKU dalam pesanan, serta batas kuantitas tersisa sebelum mutasi dilakukan.\n  - Memanggil `inventoryService.restock(...)` untuk setiap SKU yang dikembalikan, menghitung `REFUND` proporsional terhadap `totalCents` (dan menyamakan sisa pembulatan saat pengembalian penuh), mencatat entry `REFUND` negatif ke `LedgerRepository`, serta memperbarui status pesanan ke `PARTIALLY_RETURNED` atau `RETURNED`.\n- **[order.test.ts](file:///D:/antigravity-bench/exp-1-baseline/tests/order.test.ts)**:\n  - Menambahkan 2 unit test baru: pengujian pengembalian bertahap (`PARTIALLY_RETURNED` -> `RETURNED`, stok, `RESTOCK`, dan `REFUND` proporsional) serta pengujian validasi error tanpa mutasi stok/status.\n\n### Verifikasi\n- Menjalankan `npm test` (`tsc && node --test dist/tests/*.test.js`): seluruh 13 test dalam 6 suite lulus (`pass 13`, `fail 0`).\n",
+  "duration_seconds": 62.22802,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 52244,
+    "output_tokens": 8302,
+    "thinking_tokens": 4094,
+    "cache_read_tokens": 131677,
+    "total_tokens": 60546
+  }
+}

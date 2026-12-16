@@ -1,0 +1,14 @@
+{
+  "conversation_id": "bddee462-f7d4-4d29-b07a-eefe05da1a72",
+  "status": "SUCCESS",
+  "response": "Fitur pengembalian sebagian item pesanan (`returnOrderItems`) telah ditambahkan:\n\n### Perubahan yang Dilakukan\n1. **[domain.ts](file:///D:/antigravity-bench/exp-1-baseline/src/types/domain.ts)**\n   - Menambahkan `returnedQuantity?: number` pada `OrderLine` dan `refundedCents?: number` pada `Order` untuk melacak kuantitas yang sudah dikembalikan dan total refund yang sudah dicatat.\n2. **[inventory.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/inventory.service.ts)**\n   - Menambahkan metode `restock(sku: string, quantity: number, orderId?: string)` yang menambah stok produk dan mencatat entry ledger `RESTOCK`.\n3. **[order.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts)**\n   - Menginisialisasi `returnedQuantity: 0` dan `refundedCents: 0` di `createOrder`.\n   - Menambahkan `returnOrderItems(orderId: string, returns: OrderItemInput[]): Order` yang:\n     - Memvalidasi input, keberadaan pesanan, status pesanan (`CONFIRMED` atau `PARTIALLY_RETURNED`), keberadaan SKU pada pesanan, dan memastikan kuantitas pengembalian tidak melebihi sisa kuantitas (termasuk jika ada duplikasi SKU dalam satu request).\n     - Mengembalikan stok via `inventoryService.restock` (`RESTOCK`).\n     - Menghitung `REFUND` proporsional terhadap `subtotalCents` dan `totalCents` (serta memastikan total refund tepat `order.totalCents` saat seluruh item dikembalikan) lalu mencatat entry `REFUND` pada `LedgerRepository`.\n     - Memperbarui status menjadi `PARTIALLY_RETURNED` atau `RETURNED`.\n4. **[order.test.ts](file:///D:/antigravity-bench/exp-1-baseline/tests/order.test.ts)**\n   - Menambahkan 2 unit test baru untuk menguji pengembalian bertahap (`PARTIALLY_RETURNED` -> `RETURNED`), restock, refund proporsional, serta validasi error.\n\n### Verifikasi\n- `npm test` (`tsc && node --test dist/tests/*.test.js`) berjalan dengan hasil **13/13 test lulus** (6 suite, 0 gagal).\n",
+  "duration_seconds": 65.1011541,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 39278,
+    "output_tokens": 8574,
+    "thinking_tokens": 4263,
+    "cache_read_tokens": 145888,
+    "total_tokens": 47852
+  }
+}

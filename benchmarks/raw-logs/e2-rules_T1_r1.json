@@ -1,0 +1,14 @@
+{
+  "conversation_id": "5f7ee8d0-64b4-448a-926d-4a59ee2542e5",
+  "status": "SUCCESS",
+  "response": "```text\nSTATUS: DONE\nCHANGED: src/services/order.service.ts (rollback reserved stock on createOrder failure, including duplicate SKUs), tests/order.test.ts (added multi-item and duplicate-SKU rollback regression tests)\nVERIFY: npm test -> 13/13 passed; npm run diagnose -> exited 0, KB-100 stock = 100 (expected: 100)\nRISK: none\n```\n",
+  "duration_seconds": 49.8096435,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 35305,
+    "output_tokens": 5749,
+    "thinking_tokens": 3222,
+    "cache_read_tokens": 110919,
+    "total_tokens": 41054
+  }
+}

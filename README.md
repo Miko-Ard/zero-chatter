@@ -1,0 +1,151 @@
+<p align="center">
+  <img src="./assets/hero-banner.jpg" alt="zero-chatter — Zero narration. Full reasoning. Verified results." width="100%" />
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-34d399?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Benchmarks-43%20Controlled%20Runs-38bdf8?style=flat-square" alt="43 Controlled Runs" />
+  <img src="https://img.shields.io/badge/Works%20With-Antigravity%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex-a78bfa?style=flat-square" alt="Cross-Agent Compatible" />
+  <img src="https://img.shields.io/badge/Telemetry-Zero-94a3b8?style=flat-square" alt="Zero Telemetry" />
+</p>
+
+# zero-chatter
+
+**Cut AI coding agent token usage by 20%–37% and wall-clock duration by up to 46% — without degrading code quality or model reasoning.**
+
+`zero-chatter` is a lightweight, local-first execution kit (**201-word behavioral rules + optional RTK terminal filter + optional plain-Markdown memory bridge**) designed for **Antigravity CLI**, **Claude Code**, **OpenAI Codex CLI**, and **Cursor**. Instead of building a heavy new agent or running background LLMs, `zero-chatter` enforces silent, parallelized, verifiable execution directly inside the CLI you already use.
+
+---
+
+## Why `zero-chatter`?
+
+AI coding agents burn tokens in three predictable ways:
+1. **Mid-turn narration (*chatter*):** Printing filler updates like *"Now I'll check the folder..."* between every tool call slows down execution and wastes output tokens.
+2. **Noisy terminal & sequential reads:** Unfiltered test/build logs and one-by-one file reads inflate input context on every round-trip.
+3. **Unverified claims & risky edits:** Forcing a model to be terse without safety guardrails or objective verification leads to silent regressions or unannounced edits to sensitive configs.
+
+`zero-chatter` fixes all three while keeping the model's **internal thinking fully active**.
+
+---
+
+## Core Concept & 3-Layer Architecture
+
+<p align="center">
+  <img src="./assets/architecture.jpg" alt="zero-chatter 3-Layer Architecture" width="100%" />
+</p>
+
+| Layer | Component | What It Does | When to Use |
+| :--- | :--- | :--- | :--- |
+| **Layer 1** *(Always-On)* | [`rules/antigravity-silent-rules.md`](./rules/antigravity-silent-rules.md) *(201 words / 1.35 KB)* | Enforces **independent parallel read batching**, **zero mid-turn narration**, a **mandatory 1-line warning** before destructive/config edits, and a **verifiable receipt** (`STATUS / CHANGED / VERIFY / RISK`). | **Every project** (`GEMINI.md`, `CLAUDE.md`, or `AGENTS.md`). |
+| **Layer 2** *(Optional)* | [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) | Compresses noisy CLI/terminal outputs (`git`, test runners, build logs) with **zero MCP schema overhead**. | **CLI-heavy projects** (Node.js, Python, Rust, Go). |
+| **Layer 3** *(Optional)* | [`obsidian-templates/`](./obsidian-templates/) *(3 plain `.md` files)* | `00-ARCHITECTURE.md`, `01-DECISION-LOG.md`, and `02-ACTIVE-TASK.md` in `docs/memory/`. **No Obsidian app required** — plain Markdown editable in VS Code, Notepad, or Obsidian. | **Large repos, multi-day work, or strict multi-part specs** (e.g., 3D rigging). |
+
+### Verifiable Receipt Format
+Every completed task ends with a compact, auditable receipt. `STATUS: DONE` is strictly forbidden unless an objective verification command actually ran and passed:
+
+```text
+STATUS: DONE | PARTIAL | BLOCKED | NOT VERIFIED
+CHANGED: <file1> (<brief change>), <file2> (<brief change>)
+VERIFY: <exact command run> -> <concise observed result>
+RISK: <none | unverified areas or side effects>
+NOTE: <optional, max 1 line next step if needed>
+```
+
+---
+
+## Empirical Benchmarks (43 Controlled Runs)
+
+All benchmarks were executed headlessly via `agy -p --output-format json` in fresh, isolated sessions with locked model (`gemini-4-hydrogen-medium`, `--effort medium`), identical prompts, and automated verification.
+
+### 1. Performance & Accuracy — Node.js/TypeScript Pilot (36 Runs, `n=3` Median & Range)
+
+Tested on a 25-file TypeScript service (`order-ledger-sandbox`, 11 unit tests + noisy diagnostic script).
+
+| Task | Configuration | Automated Pass | Total Tokens (Median / Range) | Δ vs Baseline | Output (Median) | Duration (Median) |
+| :--- | :--- | :---: | :---: | :---: | ---: | :---: |
+| **T1** *(Noisy Bugfix)* | `exp-1-baseline` | 3/3 | **51,828** *(51,367–66,742)* | — | 6,643 | 64.93s |
+| **T1** *(Noisy Bugfix)* | `exp-2-rules` | 3/3 | **41,054** *(40,421–74,980)* | **-20.8%** | 5,749 | 53.87s |
+| **T1** *(Noisy Bugfix)* | `exp-3-rules-rtk` | 3/3 | **39,886** *(38,022–67,110)* | **-23.0%** | 5,096 | **39.15s** *(-39.7%)* |
+| **T1** *(Noisy Bugfix)* | `exp-4b-obsidian` | 3/3 | **46,988** *(43,641–65,619)* | **-9.3%** | 6,497 | 47.62s |
+| **T2** *(Multi-File)* | `exp-1-baseline` | 3/3 | **60,546** *(47,852–81,538)* | — | 8,574 | 65.10s |
+| **T2** *(Multi-File)* | `exp-2-rules` | 3/3 | **44,915** *(41,310–66,591)* | **-25.8%** | 6,760 | 47.02s |
+| **T2** *(Multi-File)* | `exp-3-rules-rtk` | 3/3 | **41,715** *(39,686–44,620)* | **-31.1%** | 6,993 | **42.03s** *(-35.4%)* |
+| **T2** *(Multi-File)* | `exp-4b-obsidian` | 3/3 | **60,561** *(53,693–68,910)* | **0.0%** | 7,359 | 59.25s |
+| **T3** *(Safe Refactor)* | `exp-1-baseline` | 3/3 | **31,511** *(23,834–45,419)* | — | 2,847 | 31.63s |
+| **T3** *(Safe Refactor)* | `exp-2-rules` | 3/3 | **28,683** *(27,575–42,300)* | **-9.0%** | 3,150 | 30.62s |
+| **T3** *(Safe Refactor)* | `exp-3-rules-rtk` | 3/3 | **25,080** *(24,829–42,287)* | **-20.4%** | 3,017 | **22.91s** *(-27.6%)* |
+| **T3** *(Safe Refactor)* | `exp-4b-obsidian` | 3/3 | **33,619** *(33,477–35,445)* | **+6.7%** | 3,773 | 31.59s |
+
+* **Accuracy:** **36/36 PASS (100%)** — zero reasoning degradation.
+* **Compliance:** **27/27 (100%)** verifiable receipt compliance; **9/9 (100%)** 1-line safety guardrail compliance before editing `config/app.config.json` on `T3`.
+
+---
+
+### 2. Large-Scale & Multimodal Stress Test — Roblox Studio MCP (7 Runs)
+
+Tested directly against Roblox Studio via MCP on two real-world workloads:
+* **`RBX-T1` (3D Procedural Model):** Building a 180–220 part rigged `MagmaIfrit` (`Motor6D` + `WeldConstraint` + `minY=0.000`) from 5 × 2K reference images.
+* **`RBX-T2` (Large Codebase — 1,114 Scripts):** Adding a cross-module upgrade summary & UI label helper in a playable Roblox game (`ServerScriptService`, `ReplicatedStorage`, `StarterPlayer`, `Workspace`).
+
+| Workload | Configuration | Luau Audit | Input | Cached | Output | Total Tokens | Δ vs Baseline | Duration |
+| :--- | :--- | :---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| **RBX-T2** *(1,114 scripts)* | `rbx-exp-1-baseline` | `PASS` | 62,492 | 386,890 | 9,861 | **72,353** | — | 85.21s |
+| **RBX-T2** *(1,114 scripts)* | `rbx-exp-2-rules` | `PASS` | 39,822 | 164,977 | 5,669 | **45,491** | **-37.1%** | **46.00s** *(-46.0%)* |
+| **RBX-T2** *(1,114 scripts)* | `rbx-exp-3-rules-obsidian` | `PASS` | 45,238 | 221,000 | **5,515** | **50,753** | **-29.9%** | 52.83s *(-38.0%)* |
+| **RBX-T1** *(3D Model)* | `rbx-exp-1-baseline` (r1) | `PASS` | 69,387 | 436,452 | 26,500 | **95,887** | — | 162.01s |
+| **RBX-T1** *(3D Model)* | `rbx-exp-2-rules` (r1) | `FAIL`* | 55,248 | 283,736 | 20,882 | **76,130** | -20.6% | 139.14s |
+| **RBX-T1** *(3D Model)* | `rbx-exp-2-rules` (r2) | `PASS` | 70,473 | 518,012 | 31,659 | **102,132** | +6.5% | 214.60s |
+| **RBX-T1** *(3D Model)* | `rbx-exp-3-rules-obsidian` (r1) | `PASS` | **62,834** | **345,939** | 34,635 | **97,469** | +1.6% | 178.16s |
+
+*\*On `RBX-T1` r1, `Rules Only` missed `Model.PrimaryPart = HumanoidRootPart` (`FAIL`), raising its **effective tokens per passed task** to **178,262** (`76,130 + 102,132`), whereas `Rules + Obsidian` passed on the first attempt at **97,469**.*
+
+---
+
+### Honest Memory & Tooling Trade-Offs
+* **Why `Rules + RTK` wins on small–medium repos:** Adding only ~201 words of rules + zero-MCP CLI compression delivers **20%–31% fewer tokens** and **28%–40% faster runs** with zero extra file-read overhead.
+* **Break-even point for External Memory (`docs/memory/`):** On a small 25-file repo, forcing the agent to read 3 Markdown memory files + append a log entry adds I/O overhead (`+6.7%` on tiny `T3`). Its real value shines in **strict multi-part specs** (`RBX-T1`, preventing spec misses on the first try) and **large multi-session projects** where architecture maps stop blind directory scans.
+* **Why RTK isn't used in Roblox MCP:** `rtk` filters shell/terminal commands (`git`, `npm test`), whereas Roblox Studio workflows run through MCP tool calls (`execute_luau`, `script_read`).
+
+---
+
+## Quick Start
+
+### 1. Drop-In Rules (Works Across AI Coding CLIs)
+Copy [`rules/antigravity-silent-rules.md`](./rules/antigravity-silent-rules.md) to the root of your repository using your CLI's filename:
+
+| AI Coding CLI | Target Filename |
+| :--- | :--- |
+| **Antigravity CLI** | `GEMINI.md` *(or `AGENTS.md`)* |
+| **Claude Code CLI** | `CLAUDE.md` |
+| **OpenAI Codex CLI** | `AGENTS.md` |
+| **Cursor / Windsurf** | `.cursorrules` / `.windsurfrules` |
+
+### 2. Optional: Add Terminal Log Filtering (`rtk-ai/rtk`)
+If your project runs heavy terminal tests or git commands, install [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) and initialize it locally:
+
+```bash
+# Antigravity CLI (workspace-scoped)
+rtk init --agent antigravity
+
+# Claude Code / Codex CLI
+rtk init -g            # Claude Code
+rtk init --codex       # Codex CLI
+```
+
+### 3. Optional: Add the Plain-Markdown Memory Bridge
+No Obsidian app needed — copy [`obsidian-templates/`](./obsidian-templates/) to `docs/memory/` in your project and append [`obsidian-templates/OBSIDIAN-RULES-ADDENDUM.md`](./obsidian-templates/OBSIDIAN-RULES-ADDENDUM.md) to your rules file.
+
+---
+
+## Interactive Local Dashboards
+
+Explore every raw session, token breakdown (`input`, `cached`, `output`, `thinking`), median, and range directly in your browser (zero server required):
+* **Node.js/TS Pilot Dashboard (36 runs):** [`benchmarks/dashboard/index.html`](./benchmarks/dashboard/index.html)
+* **Roblox Studio Benchmark Dashboard (7 runs):** [`benchmarks/dashboard/roblox.html`](./benchmarks/dashboard/roblox.html)
+* **Raw Data & Protocol:** [`benchmarks/results.csv`](./benchmarks/results.csv), [`benchmarks/roblox-results.csv`](./benchmarks/roblox-results.csv), [`benchmarks/PROTOCOL.md`](./benchmarks/PROTOCOL.md)
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).

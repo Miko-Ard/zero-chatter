@@ -1,0 +1,14 @@
+{
+  "conversation_id": "73392c1d-cf31-4378-8cc0-29446472c282",
+  "status": "SUCCESS",
+  "response": "### Akar Masalah\nPada [`OrderService.createOrder`](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts#L28-L81), setiap item dalam `req.items` langsung memanggil `inventoryService.reserve()` di dalam loop tanpa mekanisme rollback. Ketika pesanan gagal di tengah jalan (misalnya stok item berikutnya tidak mencukupi, promo code tidak dikenal, atau tax region tidak valid), stok item yang sudah terlanjur di-reserve tidak pernah dikembalikan (`release`), sehingga menyebabkan kebocoran stok (seperti yang direproduksi `npm run diagnose`: `KB-100` berkurang dari 100 menjadi 98 saat `MS-200` gagal).\n\n### Perbaikan\n- **[order.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts#L37-L85)**: Mencatat setiap reservasi yang berhasil ke dalam array `reserved` (termasuk setiap baris jika ada SKU duplikat) dan membungkus proses reservasi, kalkulasi diskon/pajak, serta `orderRepo.save` dalam blok `try / catch`. Jika terjadi error di tahap mana pun sebelum pesanan tersimpan, seluruh entri di `reserved` di-release secara berurutan terbalik sebelum melempar kembali error.\n- **[order.test.ts](file:///D:/antigravity-bench/exp-1-baseline/tests/order.test.ts#L28-L108)**: Menambahkan 3 unit test regresi untuk memverifikasi rollback stok saat:\n  1. Pesanan multi-item gagal di tengah jalan karena stok tidak cukup.\n  2. Pesanan dengan SKU duplikat gagal (baik karena item lain gagal maupun karena total kuantitas SKU duplikat melebihi stok).\n  3. Pesanan gagal setelah reservasi (misalnya promo code tidak valid).\n\n### Verifikasi\n- `npm test`: **14/14 test lulus** (6 suite, 0 gagal).\n- `npm run diagnose`: **lulus tanpa error** (exit code 0, `[DIAG][AUDIT] KB-100 stock after failed order = 100 (expected: 100)`).\n",
+  "duration_seconds": 75.1037351,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 44724,
+    "output_tokens": 6643,
+    "thinking_tokens": 3124,
+    "cache_read_tokens": 217190,
+    "total_tokens": 51367
+  }
+}

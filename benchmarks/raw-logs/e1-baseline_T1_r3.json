@@ -1,0 +1,14 @@
+{
+  "conversation_id": "1b473e54-360d-401c-992b-3a2f71e5fde0",
+  "status": "SUCCESS",
+  "response": "Bug kebocoran stok pada pembuatan pesanan multi-item telah direproduksi, ditemukan akar masalahnya, diperbaiki, dan diverifikasi.\n\n### Akar Masalah\nDi `OrderService.createOrder` ([order.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts#L37-L48)), setiap item langsung memanggil `inventoryService.reserve(...)` di dalam loop tanpa validasi total kebutuhan per SKU dan tanpa mekanisme rollback. Ketika pesanan gagal di tengah jalan (misalnya item berikutnya kekurangan stok, total SKU duplikat melebihi stok, atau validasi diskon/pajak gagal setelah reservasi), stok yang sudah terlanjur di-reserve tidak pernah dikembalikan.\n\n### Perubahan yang Dilakukan\n1. **[order.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts#L37-L107)**:\n   - Mengagregasi kebutuhan kuantitas per SKU (`requiredBySku`) dan memvalidasi ketersediaan stok seluruh item terlebih dahulu sebelum melakukan reservasi (menangani kasus SKU duplikat dalam satu pesanan).\n   - Membungkus proses reservasi, perhitungan diskon/pajak, dan penyimpanan pesanan dalam blok `try/catch` yang melakukan rollback (`inventoryService.release`) untuk setiap item yang sudah di-reserve jika terjadi error di tengah jalan.\n2. **[order.test.ts](file:///D:/antigravity-bench/exp-1-baseline/tests/order.test.ts#L28-L87)**:\n   - Menambahkan 3 unit test regresi:\n     - Kegagalan pada item berikutnya di pesanan multi-item tidak membocorkan stok item sebelumnya.\n     - Pesanan dengan SKU duplikat yang total kuantitasnya melebihi stok gagal tanpa membocorkan stok.\n     - Kegagalan setelah reservasi (misalnya promo code tidak valid) pada pesanan dengan SKU duplikat melakukan rollback seluruh stok yang sudah di-reserve.\n\n### Verifikasi\n- `npm test`: lulus seluruh 14 test dari 6 suite (`pass 14`, `fail 0`).\n- `npm run diagnose`: lulus dengan exit code 0 (`[DIAG][AUDIT] KB-100 stock after failed order = 100 (expected: 100)`).\n",
+  "duration_seconds": 64.9348543,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 45014,
+    "output_tokens": 6814,
+    "thinking_tokens": 2932,
+    "cache_read_tokens": 202382,
+    "total_tokens": 51828
+  }
+}

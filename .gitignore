@@ -1,0 +1,17 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.log
+
+# Personal Roblox places & binary assets
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxm
+antigravity-bench/
+magma_ifrit/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

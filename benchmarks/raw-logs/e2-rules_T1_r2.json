@@ -1,0 +1,14 @@
+{
+  "conversation_id": "828e6bf0-0d0a-4db1-8898-232dff57ed28",
+  "status": "SUCCESS",
+  "response": "```text\nSTATUS: DONE\nCHANGED: src/services/order.service.ts (tracked reserved items in OrderService.createOrder and released them in reverse order on any error), tests/order.test.ts (added regression tests for mid-order failures, duplicate SKUs, and post-reservation discount failure)\nVERIFY: npm test -> 14/14 passed across 6 suites; npm run diagnose -> exited 0, KB-100 stock after failed order = 100\nRISK: none\nNOTE: Failed reservations still leave matching RESERVE/RELEASE pairs in ledgerRepo with net quantityDelta 0\n```\n",
+  "duration_seconds": 53.8691481,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 69042,
+    "output_tokens": 5938,
+    "thinking_tokens": 3280,
+    "cache_read_tokens": 84188,
+    "total_tokens": 74980
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "conversation_id": "c69eb7ee-c346-4d5d-8fd8-9791e5c38ac5",
+  "status": "SUCCESS",
+  "response": "```text\nSTATUS: DONE\nCHANGED: src/services/order.service.ts (rolled back reserved stock on mid-order failure), tests/order.test.ts (added multi-item and duplicate-SKU rollback regression tests)\nVERIFY: npm test; if ($?) { npm run diagnose } -> 13/13 tests passed across 6 suites; diagnose exited 0 with KB-100 stock = 100 (expected: 100)\nRISK: none\n```\n",
+  "duration_seconds": 39.1485904,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 34790,
+    "output_tokens": 5096,
+    "thinking_tokens": 2736,
+    "cache_read_tokens": 112395,
+    "total_tokens": 39886
+  }
+}

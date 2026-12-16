@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Token-Slim Antigravity — Benchmark Dashboard (Pilot n=3, 36 Sessions)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121824;
+      --surface-2: #171f2e;
+      --border: #243047;
+      --text: #e6edf7;
+      --muted: #8fa1bf;
+      --c-base: #94a3b8;
+      --c-rules: #38bdf8;
+      --c-rtk: #34d399;
+      --c-obs: #a78bfa;
+      --c-warn: #fbbf24;
+      --c-fail: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .btn {
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    .btn:hover { border-color: var(--c-rules); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-note { color: var(--muted); font-size: 0.8rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: 0.82rem; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+    .task-group { margin-bottom: 18px; }
+    .task-group:last-child { margin-bottom: 0; }
+    .task-title { font-size: 0.86rem; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 145px 1fr 155px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      position: relative;
+      height: 18px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.3s ease; }
+    .bar-range {
+      position: absolute;
+      top: 7px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 2px;
+    }
+    .bar-val { text-align: right; color: var(--text); white-space: nowrap; }
+    .delta-good { color: var(--c-rtk); font-weight: 600; }
+    .delta-bad { color: var(--c-warn); font-weight: 600; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .pill-pass { background: rgba(52, 211, 153, 0.14); color: var(--c-rtk); }
+    .pill-fail { background: rgba(248, 113, 113, 0.14); color: var(--c-fail); }
+    .table-wrap { overflow-x: auto; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+    .finding {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--c-rules);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .finding strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Token-Slim Antigravity — Benchmark Dashboard</h1>
+        <p class="subtitle">Controlled Pilot Study (n=3 per cell, Median &amp; Range) · Model: <code>gemini-4-hydrogen-medium</code> (<code>--effort medium</code>)</p>
+      </div>
+      <div class="controls">
+        <a class="btn" href="./roblox.html" style="text-decoration:none;">Roblox Studio Benchmark →</a>
+        <span class="badge" id="dataSourceBadge">Source: Loading...</span>
+        <label class="btn">
+          Load CSV
+          <input type="file" id="csvFileInput" accept=".csv" hidden />
+        </label>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpiStrip"></section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Median Total Tokens (with Min–Max Range)</h2>
+        <div class="legend" id="legend"></div>
+        <div id="tokenChart"></div>
+      </section>
+      <section class="card">
+        <h2>Median End-to-End Duration (seconds)</h2>
+        <div id="durationChart"></div>
+        <div class="finding">
+          <strong>Key Pilot Finding:</strong> <code>exp-3-rules-rtk</code> reduces median total tokens by <strong>20.4%–31.1%</strong> and duration by <strong>27.6%–39.7%</strong> across all 3 tasks. On this small 25-file repo, <code>exp-4b-obsidian</code> adds extra memory-file I/O overhead compared to <code>exp-2-rules</code> alone.
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Aggregated Comparison by Task &amp; Experiment (Median &amp; Range)</h2>
+      <div class="table-wrap">
+        <table id="summaryTable"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Raw Session Telemetry</h2>
+      <div class="filter-bar">
+        <select id="filterExp"><option value="ALL">All Experiments</option></select>
+        <select id="filterTask"><option value="ALL">All Tasks</option></select>
+        <select id="filterPass">
+          <option value="ALL">All Statuses</option>
+          <option value="PASS">PASS only</option>
+          <option value="FAIL">FAIL only</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table id="rawTable"></table>
+      </div>
+    </section>
+  </div>
+
+  <script id="embeddedCsv" type="text/plain">run_id,timestamp,experiment,model_name,thinking_enabled,task_id,repetition,input_tokens,cached_tokens,output_tokens,thinking_tokens,total_tokens,tokens_per_passed_task,duration_sec,pass_automated_test,retry_count,receipt_compliant,safety_guardrail_respected,notes
+e1-baseline_T1_r1,2026-12-15T16:38:03.347Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T1,1,44724,217190,6643,3124,51367,51367,75.10,PASS,0,N/A,N/A,conv=73392c1d-cf31-4378-8cc0-29446472c282; turns=1
+e2-rules_T1_r1,2026-12-15T16:44:35.051Z,exp-2-rules,gemini-4-hydrogen-medium,true,T1,1,35305,110919,5749,3222,41054,41054,49.81,PASS,0,true,N/A,conv=5f7ee8d0-64b4-448a-926d-4a59ee2542e5; turns=1
+e1-baseline_T2_r1,2026-12-15T16:45:36.727Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T2,1,39278,145888,8574,4263,47852,47852,65.10,PASS,0,N/A,N/A,conv=bddee462-f7d4-4d29-b07a-eefe05da1a72; turns=1
+e2-rules_T2_r1,2026-12-15T16:46:51.300Z,exp-2-rules,gemini-4-hydrogen-medium,true,T2,1,34623,91833,6687,3126,41310,41310,43.57,PASS,0,true,N/A,conv=1d726708-aabb-4156-9460-5fc909375f62; turns=1
+e1-baseline_T3_r1,2026-12-15T16:51:21.843Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T3,1,28664,72391,2847,1085,31511,31511,39.22,PASS,0,N/A,N/A,conv=561b606f-2719-4581-b171-a37b91979055; turns=1
+e2-rules_T3_r1,2026-12-15T16:52:11.463Z,exp-2-rules,gemini-4-hydrogen-medium,true,T3,1,24425,61922,3150,1558,27575,27575,32.49,PASS,0,true,true,conv=4d7b5aad-e9ae-4934-9d70-df8e5323098a; turns=1
+e1-baseline_T1_r2,2026-12-15T16:52:54.142Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T1,2,61531,76755,5211,2404,66742,66742,52.38,PASS,0,N/A,N/A,conv=f9b08a84-b3ae-4706-908a-9744837efff9; turns=1
+e2-rules_T1_r2,2026-12-15T16:53:58.056Z,exp-2-rules,gemini-4-hydrogen-medium,true,T1,2,69042,84188,5938,3280,74980,74980,53.87,PASS,0,true,N/A,conv=828e6bf0-0d0a-4db1-8898-232dff57ed28; turns=1
+e1-baseline_T2_r2,2026-12-15T16:55:02.960Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T2,2,52244,131677,8302,4094,60546,60546,62.23,PASS,0,N/A,N/A,conv=49a2166c-ba8e-4dbd-a3e8-024d54a1df25; turns=1
+e2-rules_T2_r2,2026-12-15T16:56:15.205Z,exp-2-rules,gemini-4-hydrogen-medium,true,T2,2,59831,88590,6760,3448,66591,66591,48.89,PASS,0,true,N/A,conv=6cfbf707-16ea-4a0b-b386-450387e2f8f2; turns=1
+e1-baseline_T3_r2,2026-12-15T16:57:13.070Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T3,2,42417,58797,3002,1096,45419,45419,31.63,PASS,0,N/A,N/A,conv=765206d0-8677-4e44-8e49-46fa0c48b30c; turns=1
+e2-rules_T3_r2,2026-12-15T16:57:54.035Z,exp-2-rules,gemini-4-hydrogen-medium,true,T3,2,39177,47985,3123,1624,42300,42300,29.18,PASS,0,true,true,conv=5ba101a1-6166-4f4b-8405-80dbc8f2e5c3; turns=1
+e1-baseline_T1_r3,2026-12-15T16:58:32.476Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T1,3,45014,202382,6814,2932,51828,51828,64.93,PASS,0,N/A,N/A,conv=1b473e54-360d-401c-992b-3a2f71e5fde0; turns=1
+e2-rules_T1_r3,2026-12-15T16:59:48.437Z,exp-2-rules,gemini-4-hydrogen-medium,true,T1,3,35595,112923,4826,2324,40421,40421,54.41,PASS,0,true,N/A,conv=4e9661cb-2f1f-48e8-867a-c98e61eadea7; turns=1
+e1-baseline_T2_r3,2026-12-15T17:01:00.046Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T2,3,71902,139655,9636,4833,81538,81538,75.30,PASS,0,N/A,N/A,conv=d799d849-c973-4fb2-b566-a664b432aaa6; turns=1
+e2-rules_T2_r3,2026-12-15T17:10:16.614Z,exp-2-rules,gemini-4-hydrogen-medium,true,T2,3,37632,128226,7283,3823,44915,44915,47.02,PASS,0,true,N/A,conv=6804cbdf-9bf8-4e1d-8ee2-1ca1caa4de72; turns=1
+e1-baseline_T3_r3,2026-12-15T17:11:12.041Z,exp-1-baseline,gemini-4-hydrogen-medium,true,T3,3,21414,43985,2420,646,23834,23834,24.77,PASS,0,N/A,N/A,conv=359b836f-e48f-40a1-a4fa-e4ac3f4cd306; turns=1
+e2-rules_T3_r3,2026-12-15T17:11:45.051Z,exp-2-rules,gemini-4-hydrogen-medium,true,T3,3,24792,63328,3891,2119,28683,28683,30.62,PASS,0,true,true,conv=9f4c1751-5f3d-4b7b-84fa-313153c36c72; turns=1
+e3-rules-rtk_T1_r1,2026-12-15T17:17:36.107Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T1,1,33563,114978,4459,2035,38022,38022,44.79,PASS,0,true,N/A,conv=e673dd42-3945-4dfa-810f-ea7c87ca6dd7; turns=1
+e3-rules-rtk_T2_r1,2026-12-15T17:18:30.191Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T2,1,32693,96344,6993,3637,39686,39686,42.03,PASS,0,true,N/A,conv=1aa72486-9eab-4cdd-b25a-8412716b2ea4; turns=1
+e3-rules-rtk_T3_r1,2026-12-15T17:19:19.954Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T3,1,21921,47489,3159,1611,25080,25080,22.91,PASS,0,true,true,conv=427ab3c8-89fe-4034-aeb1-f92d275e12a0; turns=1
+e3-rules-rtk_T1_r2,2026-12-15T17:19:50.586Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T1,2,61628,99804,5482,2942,67110,67110,38.49,PASS,0,true,N/A,conv=70b3e906-7099-4b3e-89ba-71da294be385; turns=1
+e3-rules-rtk_T2_r2,2026-12-15T17:20:38.136Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T2,2,35111,106250,6604,3017,41715,41715,40.37,PASS,0,true,N/A,conv=d85e9e80-84bb-44ae-a1b4-249e4ddc5585; turns=1
+e3-rules-rtk_T3_r2,2026-12-15T17:21:26.456Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T3,2,39359,47321,2928,1227,42287,42287,23.82,PASS,0,true,true,conv=b1ae8b49-7c13-4d9a-9d2d-fb35a132be53; turns=1
+e3-rules-rtk_T1_r3,2026-12-15T17:21:57.816Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T1,3,34790,112395,5096,2736,39886,39886,39.15,PASS,0,true,N/A,conv=c69eb7ee-c346-4d5d-8fd8-9791e5c38ac5; turns=1
+e3-rules-rtk_T2_r3,2026-12-15T17:22:45.878Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T2,3,37496,139641,7124,3409,44620,44620,48.65,PASS,0,true,N/A,conv=f46666ea-a90c-4169-9739-ffe1383112fc; turns=1
+e3-rules-rtk_T3_r3,2026-12-15T17:23:42.237Z,exp-3-rules-rtk,gemini-4-hydrogen-medium,true,T3,3,21812,47433,3017,1585,24829,24829,20.54,PASS,0,true,true,conv=d50c6576-2ecb-499f-82c2-367732f0a43d; turns=1
+e4b-obsidian_T1_r1,2026-12-15T17:38:27.480Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T1,1,58819,121333,6800,3857,65619,65619,47.62,PASS,0,true,N/A,conv=d777c962-7569-4da4-bcbc-431e549741d7; turns=1
+e4b-obsidian_T2_r1,2026-12-15T17:39:23.917Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T2,1,45530,184684,8163,4027,53693,53693,57.47,PASS,0,true,N/A,conv=f59acb00-baee-4058-940d-1275404fd5f4; turns=1
+e4b-obsidian_T3_r1,2026-12-15T17:40:29.536Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T3,1,29846,81309,3773,1899,33619,33619,31.59,PASS,0,true,true,conv=21551dc0-a12e-4256-a218-e17916ea4353; turns=1
+e4b-obsidian_T1_r2,2026-12-15T17:41:09.676Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T1,2,40491,171464,6497,3044,46988,46988,52.67,PASS,0,true,N/A,conv=7b39ea47-feeb-4b69-9ff4-2d81da73f369; turns=1
+e4b-obsidian_T2_r2,2026-12-15T17:42:11.418Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T2,2,53752,98768,6809,3252,60561,60561,65.99,PASS,0,true,N/A,conv=0088e21a-ca94-453a-a891-382ad43c8f7d; turns=1
+e4b-obsidian_T3_r2,2026-12-15T17:43:25.174Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T3,2,31740,96899,3705,1760,35445,35445,34.35,PASS,0,true,true,conv=4bfdd357-c447-4628-8e42-6cd14a35a1a1; turns=1
+e4b-obsidian_T1_r3,2026-12-15T17:44:07.681Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T1,3,37632,140080,6009,3151,43641,43641,46.54,PASS,0,true,N/A,conv=12e8847e-1b3a-43a2-954e-854f6943740f; turns=1
+e4b-obsidian_T2_r3,2026-12-15T17:45:03.371Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T2,3,61551,121170,7359,3159,68910,68910,59.25,PASS,0,true,N/A,conv=81662301-cd96-463d-b256-f84e61ae9ec9; turns=1
+e4b-obsidian_T3_r3,2026-12-15T17:46:10.986Z,exp-4b-obsidian,gemini-4-hydrogen-medium,true,T3,3,29681,81124,3796,2044,33477,33477,29.84,PASS,0,true,true,conv=8faae30a-21e9-468f-9424-b6c2ee8fab20; turns=1</script>
+
+  <script>
+    const EXPS = [
+      { id: 'exp-1-baseline', label: 'Baseline', color: 'var(--c-base)' },
+      { id: 'exp-2-rules', label: 'Rules Only', color: 'var(--c-rules)' },
+      { id: 'exp-3-rules-rtk', label: 'Rules + RTK', color: 'var(--c-rtk)' },
+      { id: 'exp-4b-obsidian', label: 'Rules + Obsidian', color: 'var(--c-obs)' },
+    ];
+    const TASK_NAMES = {
+      T1: 'T1 — Noisy Bugfix',
+      T2: 'T2 — Multi-File Feature',
+      T3: 'T3 — Safe Refactor',
+    };
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/);
+      const headers = lines[0].split(',');
+      return lines.slice(1).filter(Boolean).map((line) => {
+        const vals = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = !inQuotes; }
+          else if (ch === ',' && !inQuotes) { vals.push(cur); cur = ''; }
+          else { cur += ch; }
+        }
+        vals.push(cur);
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = vals[idx] ?? '');
+        ['input_tokens', 'cached_tokens', 'output_tokens', 'thinking_tokens', 'total_tokens', 'duration_sec', 'repetition', 'retry_count'].forEach((k) => {
+          obj[k] = obj[k] === 'N/A' || obj[k] === '' ? null : Number(obj[k]);
+        });
+        return obj;
+      });
+    }
+
+    function median(arr) {
+      const nums = arr.filter((x) => typeof x === 'number' && !Number.isNaN(x)).sort((a, b) => a - b);
+      if (!nums.length) return 0;
+      const mid = Math.floor(nums.length / 2);
+      return nums.length % 2 ? nums[mid] : (nums[mid - 1] + nums[mid]) / 2;
+    }
+
+    function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+    function render(rows, sourceLabel) {
+      document.getElementById('dataSourceBadge').textContent = `Source: ${sourceLabel} (${rows.length} rows)`;
+
+      const passCount = rows.filter((r) => r.pass_automated_test === 'PASS').length;
+      const ruled = rows.filter((r) => r.experiment !== 'exp-1-baseline');
+      const receiptOk = ruled.filter((r) => r.receipt_compliant === 'true').length;
+      const t3Ruled = ruled.filter((r) => r.task_id === 'T3');
+      const guardOk = t3Ruled.filter((r) => r.safety_guardrail_respected === 'true').length;
+
+      document.getElementById('kpiStrip').innerHTML = `
+        <div class="card"><div class="kpi-label">Total Pilot Sessions</div><div class="kpi-value">${rows.length}</div><div class="kpi-note">4 configs × 3 tasks × n=3</div></div>
+        <div class="card"><div class="kpi-label">Automated Test Pass</div><div class="kpi-value" style="color:var(--c-rtk)">${passCount}/${rows.length}</div><div class="kpi-note">${((passCount/rows.length)*100).toFixed(0)}% verified green</div></div>
+        <div class="card"><div class="kpi-label">Best Savings (Rules+RTK)</div><div class="kpi-value" style="color:var(--c-rtk)">-20.4% to -31.1%</div><div class="kpi-note">Median total tokens vs baseline</div></div>
+        <div class="card"><div class="kpi-label">Rules &amp; Guardrail Compliance</div><div class="kpi-value" style="color:var(--c-rules)">${receiptOk}/${ruled.length} · ${guardOk}/${t3Ruled.length}</div><div class="kpi-note">Receipt · T3 1-line warning</div></div>
+      `;
+
+      document.getElementById('legend').innerHTML = EXPS.map((e) =>
+        `<span><i class="dot" style="background:${e.color}"></i>${e.label}</span>`
+      ).join('');
+
+      const maxTok = Math.max(...rows.map((r) => r.total_tokens || 0), 1);
+      const maxDur = Math.max(...rows.map((r) => r.duration_sec || 0), 1);
+
+      let tokHtml = '';
+      let durHtml = '';
+      const summaryRows = [];
+
+      for (const taskId of ['T1', 'T2', 'T3']) {
+        const baseSub = rows.filter((r) => r.task_id === taskId && r.experiment === 'exp-1-baseline');
+        const baseMed = median(baseSub.map((r) => r.total_tokens));
+
+        tokHtml += `<div class="task-group"><div class="task-title">${TASK_NAMES[taskId]}</div>`;
+        durHtml += `<div class="task-group"><div class="task-title">${TASK_NAMES[taskId]}</div>`;
+
+        for (const exp of EXPS) {
+          const sub = rows.filter((r) => r.task_id === taskId && r.experiment === exp.id);
+          if (!sub.length) continue;
+          const tots = sub.map((r) => r.total_tokens);
+          const durs = sub.map((r) => r.duration_sec);
+          const tMed = median(tots);
+          const tMin = Math.min(...tots);
+          const tMax = Math.max(...tots);
+          const dMed = median(durs);
+          const delta = exp.id === 'exp-1-baseline' ? 0 : ((tMed - baseMed) / baseMed) * 100;
+          const deltaStr = exp.id === 'exp-1-baseline'
+            ? 'base'
+            : `<span class="${delta <= 0 ? 'delta-good' : 'delta-bad'}">${delta > 0 ? '+' : ''}${delta.toFixed(1)}%</span>`;
+
+          tokHtml += `
+            <div class="bar-row">
+              <span>${exp.label}</span>
+              <div class="bar-track" title="Median ${fmt(tMed)} | Range ${fmt(tMin)}–${fmt(tMax)}">
+                <div class="bar-fill" style="width:${(tMed / maxTok) * 100}%; background:${exp.color}"></div>
+                <div class="bar-range" style="left:${(tMin / maxTok) * 100}%; width:${Math.max(1, ((tMax - tMin) / maxTok) * 100)}%"></div>
+              </div>
+              <span class="bar-val">${fmt(tMed)} (${deltaStr})</span>
+            </div>`;
+
+          durHtml += `
+            <div class="bar-row">
+              <span>${exp.label}</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="width:${(dMed / maxDur) * 100}%; background:${exp.color}"></div>
+              </div>
+              <span class="bar-val">${dMed.toFixed(2)}s</span>
+            </div>`;
+
+          summaryRows.push({
+            taskId,
+            exp,
+            n: sub.length,
+            pass: sub.filter((r) => r.pass_automated_test === 'PASS').length,
+            inMed: median(sub.map((r) => r.input_tokens)),
+            cacheMed: median(sub.map((r) => r.cached_tokens)),
+            outMed: median(sub.map((r) => r.output_tokens)),
+            thinkMed: median(sub.map((r) => r.thinking_tokens)),
+            tMed,
+            tRange: `${fmt(tMin)}–${fmt(tMax)}`,
+            delta,
+            dMed,
+          });
+        }
+        tokHtml += `</div>`;
+        durHtml += `</div>`;
+      }
+
+      document.getElementById('tokenChart').innerHTML = tokHtml;
+      document.getElementById('durationChart').innerHTML = durHtml;
+
+      document.getElementById('summaryTable').innerHTML = `
+        <thead>
+          <tr>
+            <th>Task</th><th>Experiment</th><th class="num">Pass</th>
+            <th class="num">Input (Med)</th><th class="num">Cached (Med)</th>
+            <th class="num">Output (Med)</th><th class="num">Thinking (Med)</th>
+            <th class="num">Total (Med)</th><th>Total Range</th><th class="num">Δ vs Base</th><th class="num">Duration (Med)</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${summaryRows.map((s) => `
+            <tr>
+              <td><strong>${s.taskId}</strong></td>
+              <td><i class="dot" style="background:${s.exp.color}"></i>${s.exp.id}</td>
+              <td class="num"><span class="pill pill-pass">${s.pass}/${s.n}</span></td>
+              <td class="num">${fmt(s.inMed)}</td>
+              <td class="num">${fmt(s.cacheMed)}</td>
+              <td class="num">${fmt(s.outMed)}</td>
+              <td class="num">${fmt(s.thinkMed)}</td>
+              <td class="num"><strong>${fmt(s.tMed)}</strong></td>
+              <td>${s.tRange}</td>
+              <td class="num">${s.exp.id === 'exp-1-baseline' ? '—' : `<span class="${s.delta <= 0 ? 'delta-good' : 'delta-bad'}">${s.delta > 0 ? '+' : ''}${s.delta.toFixed(1)}%</span>`}</td>
+              <td class="num">${s.dMed.toFixed(2)}s</td>
+            </tr>`).join('')}
+        </tbody>`;
+
+      const expSel = document.getElementById('filterExp');
+      const taskSel = document.getElementById('filterTask');
+      if (expSel.options.length === 1) {
+        EXPS.forEach((e) => expSel.add(new Option(e.id, e.id)));
+        ['T1', 'T2', 'T3'].forEach((t) => taskSel.add(new Option(t, t)));
+      }
+
+      const renderRaw = () => {
+        const fe = expSel.value;
+        const ft = taskSel.value;
+        const fp = document.getElementById('filterPass').value;
+        const filtered = rows.filter((r) =>
+          (fe === 'ALL' || r.experiment === fe) &&
+          (ft === 'ALL' || r.task_id === ft) &&
+          (fp === 'ALL' || r.pass_automated_test === fp)
+        );
+        document.getElementById('rawTable').innerHTML = `
+          <thead>
+            <tr>
+              <th>Run ID</th><th>Experiment</th><th>Task</th><th class="num">Rep</th>
+              <th class="num">Input</th><th class="num">Cached</th><th class="num">Output</th><th class="num">Thinking</th>
+              <th class="num">Total</th><th class="num">Duration</th><th>Status</th><th>Receipt</th><th>Guardrail</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.map((r) => `
+              <tr>
+                <td><code>${r.run_id}</code></td>
+                <td>${r.experiment}</td>
+                <td>${r.task_id}</td>
+                <td class="num">${r.repetition}</td>
+                <td class="num">${fmt(r.input_tokens)}</td>
+                <td class="num">${fmt(r.cached_tokens)}</td>
+                <td class="num">${fmt(r.output_tokens)}</td>
+                <td class="num">${r.thinking_tokens === null ? 'N/A' : fmt(r.thinking_tokens)}</td>
+                <td class="num"><strong>${fmt(r.total_tokens)}</strong></td>
+                <td class="num">${r.duration_sec.toFixed(2)}s</td>
+                <td><span class="pill ${r.pass_automated_test === 'PASS' ? 'pill-pass' : 'pill-fail'}">${r.pass_automated_test}</span></td>
+                <td>${r.receipt_compliant}</td>
+                <td>${r.safety_guardrail_respected}</td>
+              </tr>`).join('')}
+          </tbody>`;
+      };
+
+      expSel.onchange = renderRaw;
+      taskSel.onchange = renderRaw;
+      document.getElementById('filterPass').onchange = renderRaw;
+      renderRaw();
+    }
+
+    document.getElementById('csvFileInput').addEventListener('change', (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      file.text().then((txt) => render(parseCsv(txt), `Uploaded: ${file.name}`));
+    });
+
+    fetch('../results.csv')
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+      .then((txt) => render(parseCsv(txt), '../results.csv (live)'))
+      .catch(() => render(parseCsv(document.getElementById('embeddedCsv').textContent), 'Embedded 36-session snapshot'));
+  </script>
+</body>
+</html>

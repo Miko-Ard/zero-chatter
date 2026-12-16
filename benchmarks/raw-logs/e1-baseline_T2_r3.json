@@ -1,0 +1,14 @@
+{
+  "conversation_id": "d799d849-c973-4fb2-b566-a664b432aaa6",
+  "status": "SUCCESS",
+  "response": "Fitur pengembalian sebagian item pesanan (`returnOrderItems`) telah ditambahkan dan diverifikasi:\n\n1. **Tipe Domain** — [domain.ts](file:///D:/antigravity-bench/exp-1-baseline/src/types/domain.ts#L15-L21)\n   - Menambahkan properti opsional `returnedQuantity?: number` pada `OrderLine` untuk melacak jumlah item yang sudah dikembalikan per baris pesanan.\n\n2. **Inventori & Ledger** — [inventory.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/inventory.service.ts#L47-L69)\n   - Menambahkan metode `restock(sku, quantity, orderId)` yang mengembalikan stok produk dan mencatat entry ledger `RESTOCK` melalui helper `adjustStock`.\n\n3. **Layanan Pesanan** — [order.service.ts](file:///D:/antigravity-bench/exp-1-baseline/src/services/order.service.ts#L112-L176)\n   - Menginisialisasi `returnedQuantity: 0` saat `createOrder`.\n   - Menambahkan `returnOrderItems(orderId: string, returns: OrderItemInput[]): Order` yang:\n     - Memvalidasi `orderId`, `returns`, keberadaan pesanan, status pesanan (`CONFIRMED` atau `PARTIALLY_RETURNED`), keberadaan SKU pada pesanan, serta memastikan total kuantitas pengembalian tidak melebihi sisa kuantitas (`quantity - returnedQuantity`).\n     - Memanggil `inventoryService.restock(...)` untuk setiap item yang dikembalikan dan memperbarui `returnedQuantity`.\n     - Menghitung `refundCents` secara proporsional terhadap `subtotalCents` (menggunakan `roundCents`, atau sisa `order.totalCents - alreadyRefundedCents` saat seluruh item telah dikembalikan agar total refund tepat) dan mencatat entry `REFUND` negatif pada `LedgerRepository`.\n     - Memperbarui status pesanan menjadi `PARTIALLY_RETURNED` atau `RETURNED` sesuai sisa item, lalu menyimpannya ke `OrderRepository`.\n\n4. **Unit Test & Verifikasi** — [order.test.ts](file:///D:/antigravity-bench/exp-1-baseline/tests/order.test.ts#L28-L124)\n   - Menambahkan 2 unit test baru: pengujian pengembalian bertahap (`PARTIALLY_RETURNED` -> `RETURNED`, stok, `RESTOCK`, dan `REFUND` proporsional) serta pengujian validasi error (pesanan tidak ada, SKU tidak ada di pesanan, melebihi sisa kuantitas, dan status `RETURNED`/`CANCELLED`).\n   - Hasil `npm test` (`tsc && node --test dist/tests/*.test.js`): **13/13 test lulus** (6 suite, 0 gagal).\n",
+  "duration_seconds": 75.2983846,
+  "num_turns": 1,
+  "usage": {
+    "input_tokens": 71902,
+    "output_tokens": 9636,
+    "thinking_tokens": 4833,
+    "cache_read_tokens": 139655,
+    "total_tokens": 81538
+  }
+}
