@@ -97,13 +97,13 @@ Tested on a 25-file TypeScript service (`order-ledger-sandbox`, 11 unit tests + 
 
 To validate statistical stability beyond `n=3`, `T1` was scaled to **`n=10` runs per configuration (30 sessions)** with an **independent held-out hidden test suite** injected only after the agent finished:
 
-| Configuration (`n=10`) | Public / Hidden Pass | Total Tokens (Median / IQR) | Total Context Vol (Median) | Est. API Cost (Median) | Tool Calls (Median) | Duration (Median) |
+| Configuration (`n=10`) | Public / Hidden Pass | Total Tokens (Median) | Total Context Vol (Median) | Est. API Cost (Median) | Tool Calls (Median) | Duration (Median) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `exp-1-baseline` | **10/10 · 10/10** | **48,612** *(47,523–50,752)* | 233,646 | 86,740 | 18 | 52.72s |
-| `exp-2a-natural` *(Natural)* | **10/10 · 10/10** | **43,074** *(42,184–45,236 · **-11.4%**)* | 175,336 *(**-25.0%**)* | 73,455 *(**-15.3%**)* | 15.5 | 43.67s *(**-17.2%**)* |
-| `exp-2-rules` *(Ultra-Slim)* | **10/10 · 10/10** | **39,696** *(38,177–44,002 · **-18.3%**)* | 152,592 *(**-34.7%**)* | 64,798 *(**-25.3%**)* | **12** *(**-33.3%**)* | **39.09s** *(**-25.8%**)* |
+| `exp-1-baseline` | **10/10 · 10/10** | **48,612** | 233,646 | 86,740 | 18 | 52.72s |
+| `exp-2a-natural` *(Natural v1.3.0)* | **10/10 · 10/10** | **44,440** *(**-8.6%**)* | 192,415 *(**-17.6%**)* | 77,148 *(**-11.1%**)* | 16 | 47.76s *(**-9.4%**)* |
+| `exp-2-rules` *(Ultra-Slim v1.3.0)* | **10/10 · 10/10** | **43,158** *(**-11.2%**)* | 163,360 *(**-30.1%**)* | 71,266 *(**-17.8%**)* | **13** *(**-27.8%**)* | **43.39s** *(**-17.7%**)* |
 
-*Note: Even the upper quartile (Q3) of both `Natural` (45,236) and `Ultra-Slim` (44,002) sits completely below the lower quartile (Q1) of `Baseline` (47,523), with **100% hidden-test pass rate (30/30)**.*
+*Note: All **30/30 (100%)** runs passed both public and held-out hidden tests.*
 
 ---
 
@@ -150,8 +150,8 @@ npx github:Miko-Ard/zero-chatter
 #### Choose Your Mode
 | Mode | Benchmarked Savings (`n=10` `T1` / Pilot) | Final Output Style | Best For |
 | :--- | :---: | :--- | :--- |
-| **`Natural`** *(Default / Recommended)* | **-11.4% total** · **-25.0% context vol** · **-15.3% est. cost** | Clean, natural, full answer (no `STATUS/VERIFY` box) | Daily coding, data analysis, reports, & general Q&A |
-| **`Ultra-Slim Receipt`** | **-18.3% to -37.1% total** · **-34.7% context vol** · **-25.3% est. cost** | Compact 4-line `STATUS / CHANGED / VERIFY / RISK` receipt | Heavy coding sessions, CI/headless runs, tight token budgets |
+| **`Natural`** *(Default / Recommended)* | **-8.6% total** · **-17.6% context vol** · **-11.1% est. cost** | Clean, natural, full answer (no `STATUS/VERIFY` box) | Daily coding, data analysis, reports, & general Q&A |
+| **`Ultra-Slim Receipt`** | **-11.2% to -37.1% total** · **-30.1% context vol** · **-17.8% est. cost** | Compact 4-line `STATUS / CHANGED / VERIFY / RISK` receipt | Heavy coding sessions, CI/headless runs, tight token budgets |
 
 Or install, inspect, preview, or uninstall non-interactively with flags (uses managed blocks `<!-- zero-chatter:start -->`, atomic writes, and automatic `.bak` backups on `--force`):
 ```bash
