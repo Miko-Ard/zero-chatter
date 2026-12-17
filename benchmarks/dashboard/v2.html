@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -82,7 +82,7 @@
     <header>
       <div>
         <h1>Zero Chatter â€” Benchmark 2.0 (n=10 Validation)</h1>
-        <p class="subtitle">Task T1 Â· 30 Controlled Runs Â· Held-Out Hidden Tests + Deep Telemetry Â· Model: <code>gemini-4-hydrogen-medium</code></p>
+        <p class="subtitle">Task T1 &middot; 30 Controlled Runs &middot; Held-Out Hidden Tests + Deep Telemetry &middot; Model: <code>gemini-4-hydrogen-medium</code></p>
       </div>
       <div class="controls">
         <a class="btn" href="./index.html">â† Pilot (36 Sesi)</a>
@@ -101,7 +101,7 @@
         <div id="lineChart"></div>
       </section>
       <section class="card">
-        <h2>IQR Distribution (Min Â· Q1 Â· Median Â· Q3 Â· Max)</h2>
+        <h2>IQR Distribution (Min &middot; Q1 &middot; Median &middot; Q3 &middot; Max)</h2>
         <div class="legend" id="legend2"></div>
         <div id="boxChart"></div>
         <div class="finding">
@@ -300,9 +300,9 @@ exp-2-rules_gemini4hydro_T1_r10,2026-12-16T19:51:47.736Z,exp-2-rules,gemini-4-hy
 
       document.getElementById('kpiStrip').innerHTML = `
         <div class="card"><div class="kpi-label">T1 Validation Runs</div><div class="kpi-value">${rows.length}</div><div class="kpi-note">3 configs Ã— n=10 repetitions</div></div>
-        <div class="card"><div class="kpi-label">Public &amp; Hidden Pass</div><div class="kpi-value">${pubPass}/${rows.length} Â· ${hidPass}/${rows.length}</div><div class="kpi-note">100% held-out edge-case pass</div></div>
-        <div class="card"><div class="kpi-label">Natural Mode (n=10)</div><div class="kpi-value" style="color:var(--c-nat)">-11.4% Â· -25.0%</div><div class="kpi-note">Total tokens Â· Context volume</div></div>
-        <div class="card"><div class="kpi-label">Ultra-Slim Mode (n=10)</div><div class="kpi-value" style="color:var(--c-slim)">-18.3% Â· -34.7%</div><div class="kpi-note">Total tokens Â· Context volume</div></div>
+        <div class="card"><div class="kpi-label">Public &amp; Hidden Pass</div><div class="kpi-value">${pubPass}/${rows.length} &middot; ${hidPass}/${rows.length}</div><div class="kpi-note">100% held-out edge-case pass</div></div>
+        <div class="card"><div class="kpi-label">Natural Mode (n=10)</div><div class="kpi-value" style="color:var(--c-nat)">-11.4% &middot; -25.0%</div><div class="kpi-note">Total tokens &middot; Context volume</div></div>
+        <div class="card"><div class="kpi-label">Ultra-Slim Mode (n=10)</div><div class="kpi-value" style="color:var(--c-slim)">-18.3% &middot; -34.7%</div><div class="kpi-note">Total tokens &middot; Context volume</div></div>
       `;
 
       const legHtml = EXPS.map((e) => `<span><i class="dot" style="background:${e.color}"></i>${e.label}</span>`).join('');
@@ -364,7 +364,7 @@ exp-2-rules_gemini4hydro_T1_r10,2026-12-16T19:51:47.736Z,exp-2-rules,gemini-4-hy
 
       document.getElementById('summaryTable').innerHTML = `
         <thead><tr><th>Configuration</th><th class="num">n</th><th class="num">Public / Hidden</th><th class="num">Total (Med)</th><th>IQR (Q1â€“Q3)</th><th class="num">Context Vol</th><th class="num">Est. Cost</th><th class="num">Tool Calls</th><th class="num">Dup Reads</th><th class="num">Duration</th></tr></thead>
-        <tbody>${summary.map((s) => `<tr><td><i class="dot" style="background:${s.exp.color}"></i>${s.exp.label}</td><td class="num">${s.n}</td><td class="num"><span class="pill pill-pass">${s.pub}/${s.n} Â· ${s.hid}/${s.n}</span></td><td class="num"><strong>${fmt(s.tMed)}</strong></td><td>${s.iqr}</td><td class="num">${fmt(s.cMed)}</td><td class="num">${fmt(s.costMed)}</td><td class="num">${s.toolsMed}</td><td class="num">${s.dupMed}</td><td class="num">${s.dMed.toFixed(2)}s</td></tr>`).join('')}</tbody>`;
+        <tbody>${summary.map((s) => `<tr><td><i class="dot" style="background:${s.exp.color}"></i>${s.exp.label}</td><td class="num">${s.n}</td><td class="num"><span class="pill pill-pass">${s.pub}/${s.n} &middot; ${s.hid}/${s.n}</span></td><td class="num"><strong>${fmt(s.tMed)}</strong></td><td>${s.iqr}</td><td class="num">${fmt(s.cMed)}</td><td class="num">${fmt(s.costMed)}</td><td class="num">${s.toolsMed}</td><td class="num">${s.dupMed}</td><td class="num">${s.dMed.toFixed(2)}s</td></tr>`).join('')}</tbody>`;
 
       document.getElementById('rawTable').innerHTML = `
         <thead><tr><th>Run ID</th><th>Config</th><th class="num">Rep</th><th class="num">Uncached</th><th class="num">Cached</th><th class="num">Output</th><th class="num">Total</th><th class="num">Context Vol</th><th class="num">Tools</th><th class="num">Duration</th><th>Public / Hidden</th></tr></thead>
