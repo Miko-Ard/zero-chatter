@@ -191,10 +191,9 @@ No Obsidian app needed — copy [`obsidian-templates/`](./obsidian-templates/) t
   <img src="./assets/before-after.png" alt="Authentic run comparison" width="100%" />
 </p>
 
-Explore every raw session, token breakdown (`input`, `cached`, `output`, `thinking`), median, and range directly in your browser (zero server required):
-* **Node.js/TS Pilot Dashboard (36 runs):** [`benchmarks/dashboard/index.html`](./benchmarks/dashboard/index.html)
-* **Roblox Studio Benchmark Dashboard (7 runs):** [`benchmarks/dashboard/roblox.html`](./benchmarks/dashboard/roblox.html)
-* **Raw Data & Protocol:** [`benchmarks/results.csv`](./benchmarks/results.csv), [`benchmarks/roblox-results.csv`](./benchmarks/roblox-results.csv), [`benchmarks/PROTOCOL.md`](./benchmarks/PROTOCOL.md)
+Explore every raw session, token breakdown (`input`, `cached`, `output`, `thinking`), median, IQR, and per-run trend directly in your browser (zero server required):
+* **Unified Benchmark Dashboard (All 73 Runs · 3 Tabs):** [`benchmarks/dashboard/index.html`](./benchmarks/dashboard/index.html) — includes **Statistical Validation (`n=10`, 30 runs)**, **Node.js/TS Pilot (`n=3`, 36 runs)**, and **Roblox Studio MCP (7 runs)**.
+* **Raw Data & Protocol:** [`benchmarks/results.csv`](./benchmarks/results.csv), [`benchmarks/results-v2.csv`](./benchmarks/results-v2.csv), [`benchmarks/roblox-results.csv`](./benchmarks/roblox-results.csv), [`benchmarks/PROTOCOL.md`](./benchmarks/PROTOCOL.md)
 
 ---
 
