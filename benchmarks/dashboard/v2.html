@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero Chatter — Benchmark 2.0 (n=10 Statistical Validation)</title>
+  <style>
+    :root {
+      --bg: #0F0E0E;
+      --surface: rgba(29, 26, 29, 0.78);
+      --surface-2: #242024;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F5F2F0;
+      --muted: #9B9598;
+      --c-base: #E8E4E1;
+      --c-nat: #8C8689;
+      --c-slim: #FE2E4B;
+      --c-fail: #FF788B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 24px 56px;
+      background: radial-gradient(circle at 86% 8%, rgba(254, 46, 75, 0.12), rgba(58, 16, 26, 0.08) 32%, #0F0E0E 65%), #0F0E0E;
+      color: var(--text);
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    .container { max-width: 1240px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .btn {
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      text-decoration: none;
+    }
+    .btn:hover { border-color: var(--c-slim); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .kpi-note { color: var(--muted); font-size: 0.8rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: 0.82rem; color: var(--muted); }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 165px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track {
+      position: relative;
+      height: 18px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    .bar-iqr {
+      position: absolute;
+      top: 7px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.55);
+      border-radius: 2px;
+    }
+    .bar-val { text-align: right; white-space: nowrap; }
+    .delta-good { color: #FF788B; font-weight: 600; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .pill-pass { background: rgba(245, 242, 240, 0.10); color: #F5F2F0; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .pill-fail { background: rgba(254, 46, 75, 0.14); color: var(--c-fail); border: 1px solid rgba(254, 46, 75, 0.35); }
+    .table-wrap { overflow-x: auto; }
+    .finding {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--c-slim);
+      background: var(--surface-2);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .finding strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Zero Chatter — Benchmark 2.0 (n=10 Validation)</h1>
+        <p class="subtitle">Task T1 · 30 Controlled Runs · Held-Out Hidden Tests + Deep Telemetry · Model: <code>gemini-4-hydrogen-medium</code></p>
+      </div>
+      <div class="controls">
+        <a class="btn" href="./index.html">← Pilot (36 Sesi)</a>
+        <a class="btn" href="./roblox.html">Roblox Studio →</a>
+        <span class="badge" id="dataSourceBadge">Source: Loading...</span>
+        <label class="btn">
+          Load CSV
+          <input type="file" id="csvFileInput" accept=".csv" hidden />
+        </label>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpiStrip"></section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>T1 Median Total Tokens (with IQR Q1–Q3)</h2>
+        <div class="legend" id="legend"></div>
+        <div id="tokenChart"></div>
+        <h2 style="margin-top:20px;">T1 Median Total Context Volume</h2>
+        <div id="ctxChart"></div>
+      </section>
+      <section class="card">
+        <h2>T1 Median Est. API Cost &amp; Duration</h2>
+        <div id="costChart"></div>
+        <h2 style="margin-top:20px;">T1 Median Duration (seconds)</h2>
+        <div id="durChart"></div>
+        <div class="finding">
+          <strong>Non-Overlapping IQR Proof:</strong> Even Q3 of <code>Natural</code> (45,236) and Q3 of <code>Ultra-Slim</code> (44,002) sit completely below Q1 of <code>Baseline</code> (47,523), with <strong>30/30 (100%)</strong> passing both public and held-out hidden tests.
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Aggregated T1 Statistics (n=10 per configuration)</h2>
+      <div class="table-wrap">
+        <table id="summaryTable"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Raw T1 Session Telemetry (30 Runs)</h2>
+      <div class="table-wrap">
+        <table id="rawTable"></table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const EXPS = [
+      { id: 'exp-1-baseline', label: 'Baseline', color: 'var(--c-base)' },
+      { id: 'exp-2a-natural', label: 'Natural', color: 'var(--c-nat)' },
+      { id: 'exp-2-rules', label: 'Ultra-Slim', color: 'var(--c-slim)' },
+    ];
+
+    function parseCsv(text) {
+      const lines = text.trim().split(/\r?\n/);
+      const headers = lines[0].split(',');
+      return lines.slice(1).filter(Boolean).map((line) => {
+        const vals = [];
+        let cur = '', inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+          else if (ch === '"') { inQuotes = !inQuotes; }
+          else if (ch === ',' && !inQuotes) { vals.push(cur); cur = ''; }
+          else { cur += ch; }
+        }
+        vals.push(cur);
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = vals[idx] ?? '');
+        ['uncached_input_tokens', 'cached_input_tokens', 'output_tokens', 'thinking_tokens', 'total_tokens', 'total_context_volume', 'weighted_cost_units', 'planner_turns', 'tool_call_count', 'duplicate_file_reads', 'duration_sec', 'repetition'].forEach((k) => {
+          obj[k] = obj[k] === 'N/A' || obj[k] === '' ? null : Number(obj[k]);
+        });
+        return obj;
+      });
+    }
+
+    function quantile(arr, p) {
+      const s = [...arr].filter((x) => typeof x === 'number' && !Number.isNaN(x)).sort((a, b) => a - b);
+      if (!s.length) return 0;
+      const pos = (s.length - 1) * p;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      return s[base + 1] !== undefined ? s[base] + rest * (s[base + 1] - s[base]) : s[base];
+    }
+
+    function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+
+    function render(allRows, sourceLabel) {
+      const rows = allRows.filter((r) => r.task_id === 'T1');
+      document.getElementById('dataSourceBadge').textContent = `Source: ${sourceLabel} (${rows.length} T1 rows)`;
+
+      const pubPass = rows.filter((r) => r.public_test_pass === 'PASS').length;
+      const hidPass = rows.filter((r) => r.hidden_test_pass === 'PASS').length;
+
+      document.getElementById('kpiStrip').innerHTML = `
+        <div class="card"><div class="kpi-label">T1 Validation Runs</div><div class="kpi-value">${rows.length}</div><div class="kpi-note">3 configs × n=10 repetitions</div></div>
+        <div class="card"><div class="kpi-label">Public &amp; Hidden Pass</div><div class="kpi-value">${pubPass}/${rows.length} · ${hidPass}/${rows.length}</div><div class="kpi-note">100% held-out edge-case pass</div></div>
+        <div class="card"><div class="kpi-label">Natural Mode (n=10)</div><div class="kpi-value" style="color:var(--c-nat)">-11.4% · -25.0%</div><div class="kpi-note">Total tokens · Context volume</div></div>
+        <div class="card"><div class="kpi-label">Ultra-Slim Mode (n=10)</div><div class="kpi-value" style="color:var(--c-slim)">-18.3% · -34.7%</div><div class="kpi-note">Total tokens · Context volume</div></div>
+      `;
+
+      document.getElementById('legend').innerHTML = EXPS.map((e) =>
+        `<span><i class="dot" style="background:${e.color}"></i>${e.label}</span>`
+      ).join('');
+
+      const baseRows = rows.filter((r) => r.experiment === 'exp-1-baseline');
+      const baseTot = quantile(baseRows.map((r) => r.total_tokens), 0.5);
+      const baseCtx = quantile(baseRows.map((r) => r.total_context_volume), 0.5);
+      const baseCost = quantile(baseRows.map((r) => r.weighted_cost_units), 0.5);
+      const baseDur = quantile(baseRows.map((r) => r.duration_sec), 0.5);
+
+      const maxTot = Math.max(...rows.map((r) => r.total_tokens), 1);
+      const maxCtx = Math.max(...rows.map((r) => r.total_context_volume), 1);
+      const maxCost = Math.max(...rows.map((r) => r.weighted_cost_units), 1);
+      const maxDur = Math.max(...rows.map((r) => r.duration_sec), 1);
+
+      let tokHtml = '', ctxHtml = '', costHtml = '', durHtml = '';
+      const summary = [];
+
+      for (const exp of EXPS) {
+        const sub = rows.filter((r) => r.experiment === exp.id);
+        const tMed = quantile(sub.map((r) => r.total_tokens), 0.5);
+        const tQ1 = quantile(sub.map((r) => r.total_tokens), 0.25);
+        const tQ3 = quantile(sub.map((r) => r.total_tokens), 0.75);
+        const cMed = quantile(sub.map((r) => r.total_context_volume), 0.5);
+        const costMed = quantile(sub.map((r) => r.weighted_cost_units), 0.5);
+        const dMed = quantile(sub.map((r) => r.duration_sec), 0.5);
+
+        const dTot = exp.id === 'exp-1-baseline' ? 'base' : `<span class="delta-good">${(((tMed - baseTot) / baseTot) * 100).toFixed(1)}%</span>`;
+        const dCtx = exp.id === 'exp-1-baseline' ? 'base' : `<span class="delta-good">${(((cMed - baseCtx) / baseCtx) * 100).toFixed(1)}%</span>`;
+        const dCost = exp.id === 'exp-1-baseline' ? 'base' : `<span class="delta-good">${(((costMed - baseCost) / baseCost) * 100).toFixed(1)}%</span>`;
+        const dDur = exp.id === 'exp-1-baseline' ? 'base' : `<span class="delta-good">${(((dMed - baseDur) / baseDur) * 100).toFixed(1)}%</span>`;
+
+        tokHtml += `
+          <div class="bar-row">
+            <span>${exp.label}</span>
+            <div class="bar-track" title="IQR ${fmt(tQ1)}–${fmt(tQ3)}">
+              <div class="bar-fill" style="width:${(tMed / maxTot) * 100}%; background:${exp.color}"></div>
+              <div class="bar-iqr" style="left:${(tQ1 / maxTot) * 100}%; width:${Math.max(2, ((tQ3 - tQ1) / maxTot) * 100)}%"></div>
+            </div>
+            <span class="bar-val">${fmt(tMed)} (${dTot})</span>
+          </div>`;
+
+        ctxHtml += `
+          <div class="bar-row">
+            <span>${exp.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(cMed / maxCtx) * 100}%; background:${exp.color}"></div></div>
+            <span class="bar-val">${fmt(cMed)} (${dCtx})</span>
+          </div>`;
+
+        costHtml += `
+          <div class="bar-row">
+            <span>${exp.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(costMed / maxCost) * 100}%; background:${exp.color}"></div></div>
+            <span class="bar-val">${fmt(costMed)} (${dCost})</span>
+          </div>`;
+
+        durHtml += `
+          <div class="bar-row">
+            <span>${exp.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${(dMed / maxDur) * 100}%; background:${exp.color}"></div></div>
+            <span class="bar-val">${dMed.toFixed(2)}s (${dDur})</span>
+          </div>`;
+
+        summary.push({
+          exp, n: sub.length,
+          pub: sub.filter((r) => r.public_test_pass === 'PASS').length,
+          hid: sub.filter((r) => r.hidden_test_pass === 'PASS').length,
+          tMed, iqr: `${fmt(tQ1)}–${fmt(tQ3)}`,
+          cMed, costMed,
+          toolsMed: quantile(sub.map((r) => r.tool_call_count), 0.5),
+          dupMed: quantile(sub.map((r) => r.duplicate_file_reads), 0.5),
+          dMed,
+        });
+      }
+
+      document.getElementById('tokenChart').innerHTML = tokHtml;
+      document.getElementById('ctxChart').innerHTML = ctxHtml;
+      document.getElementById('costChart').innerHTML = costHtml;
+      document.getElementById('durChart').innerHTML = durHtml;
+
+      document.getElementById('summaryTable').innerHTML = `
+        <thead>
+          <tr>
+            <th>Configuration</th><th class="num">n</th><th class="num">Public / Hidden</th>
+            <th class="num">Total (Med)</th><th>IQR (Q1–Q3)</th><th class="num">Context Vol</th>
+            <th class="num">Est. Cost</th><th class="num">Tool Calls</th><th class="num">Dup Reads</th><th class="num">Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${summary.map((s) => `
+            <tr>
+              <td><i class="dot" style="background:${s.exp.color}"></i>${s.exp.label}</td>
+              <td class="num">${s.n}</td>
+              <td class="num"><span class="pill pill-pass">${s.pub}/${s.n} · ${s.hid}/${s.n}</span></td>
+              <td class="num"><strong>${fmt(s.tMed)}</strong></td>
+              <td>${s.iqr}</td>
+              <td class="num">${fmt(s.cMed)}</td>
+              <td class="num">${fmt(s.costMed)}</td>
+              <td class="num">${s.toolsMed}</td>
+              <td class="num">${s.dupMed}</td>
+              <td class="num">${s.dMed.toFixed(2)}s</td>
+            </tr>`).join('')}
+        </tbody>`;
+
+      document.getElementById('rawTable').innerHTML = `
+        <thead>
+          <tr>
+            <th>Run ID</th><th>Config</th><th class="num">Rep</th>
+            <th class="num">Uncached</th><th class="num">Cached</th><th class="num">Output</th>
+            <th class="num">Total</th><th class="num">Context Vol</th><th class="num">Tools</th><th class="num">Duration</th><th>Public / Hidden</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r) => `
+            <tr>
+              <td><code>${r.run_id}</code></td>
+              <td>${r.experiment}</td>
+              <td class="num">${r.repetition}</td>
+              <td class="num">${fmt(r.uncached_input_tokens)}</td>
+              <td class="num">${fmt(r.cached_input_tokens)}</td>
+              <td class="num">${fmt(r.output_tokens)}</td>
+              <td class="num"><strong>${fmt(r.total_tokens)}</strong></td>
+              <td class="num">${fmt(r.total_context_volume)}</td>
+              <td class="num">${r.tool_call_count}</td>
+              <td class="num">${r.duration_sec.toFixed(2)}s</td>
+              <td><span class="pill pill-pass">${r.public_test_pass} / ${r.hidden_test_pass}</span></td>
+            </tr>`).join('')}
+        </tbody>`;
+    }
+
+    document.getElementById('csvFileInput').addEventListener('change', (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      file.text().then((txt) => render(parseCsv(txt), `Uploaded: ${file.name}`));
+    });
+
+    fetch('../results-v2.csv')
+      .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
+      .then((txt) => render(parseCsv(txt), '../results-v2.csv (live)'))
+      .catch(() => {
+        document.getElementById('dataSourceBadge').textContent = 'Click "Load CSV" → benchmarks/results-v2.csv';
+      });
+  </script>
+</body>
+</html>
