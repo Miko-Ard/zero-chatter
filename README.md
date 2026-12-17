@@ -87,6 +87,18 @@ Tested on a 25-file TypeScript service (`order-ledger-sandbox`, 11 unit tests + 
 * **Accuracy:** **36/36 PASS (100%)** — zero reasoning degradation.
 * **Compliance:** **27/27 (100%)** verifiable receipt compliance; **9/9 (100%)** 1-line safety guardrail compliance before editing `config/app.config.json` on `T3`.
 
+### 1b. Statistical Validation (`n=10` on `T1`, Held-Out Hidden Tests, `results-v2.csv`)
+
+To validate statistical stability beyond `n=3`, `T1` was scaled to **`n=10` runs per configuration (30 sessions)** with an **independent held-out hidden test suite** injected only after the agent finished:
+
+| Configuration (`n=10`) | Public / Hidden Pass | Total Tokens (Median / IQR) | Total Context Vol (Median) | Est. API Cost (Median) | Tool Calls (Median) | Duration (Median) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `exp-1-baseline` | **10/10 · 10/10** | **48,612** *(47,523–50,752)* | 233,646 | 86,740 | 18 | 52.72s |
+| `exp-2a-natural` *(Natural)* | **10/10 · 10/10** | **43,074** *(42,184–45,236 · **-11.4%**)* | 175,336 *(**-25.0%**)* | 73,455 *(**-15.3%**)* | 15.5 | 43.67s *(**-17.2%**)* |
+| `exp-2-rules` *(Ultra-Slim)* | **10/10 · 10/10** | **39,696** *(38,177–44,002 · **-18.3%**)* | 152,592 *(**-34.7%**)* | 64,798 *(**-25.3%**)* | **12** *(**-33.3%**)* | **39.09s** *(**-25.8%**)* |
+
+*Note: Even the upper quartile (Q3) of both `Natural` (45,236) and `Ultra-Slim` (44,002) sits completely below the lower quartile (Q1) of `Baseline` (47,523), with **100% hidden-test pass rate (30/30)**.*
+
 ---
 
 ### 2. Large-Scale & Multimodal Stress Test — Roblox Studio MCP (7 Runs)
