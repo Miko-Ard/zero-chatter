@@ -6,24 +6,24 @@
   <title>Token-Slim Antigravity — Roblox Studio Benchmark Dashboard</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #121824;
-      --surface-2: #171f2e;
-      --border: #243047;
-      --text: #e6edf7;
-      --muted: #8fa1bf;
-      --c-base: #94a3b8;
-      --c-rules: #38bdf8;
-      --c-obs: #a78bfa;
-      --c-good: #34d399;
-      --c-warn: #fbbf24;
-      --c-fail: #f87171;
+      --bg: #0F0E0E;
+      --surface: rgba(29, 26, 29, 0.78);
+      --surface-2: #242024;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #F5F2F0;
+      --muted: #9B9598;
+      --c-base: #E8E4E1;
+      --c-rules: #8C8689;
+      --c-obs: #FE2E4B;
+      --c-good: #F5F2F0;
+      --c-warn: #D9A066;
+      --c-fail: #FF788B;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 28px 24px 56px;
-      background: var(--bg);
+      background: radial-gradient(circle at 86% 8%, rgba(254, 46, 75, 0.12), rgba(58, 16, 26, 0.08) 32%, #0F0E0E 65%), #0F0E0E;
       color: var(--text);
       font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.45;
@@ -131,8 +131,8 @@
       font-size: 0.72rem;
       font-weight: 600;
     }
-    .pill-pass { background: rgba(52, 211, 153, 0.14); color: var(--c-good); }
-    .pill-fail { background: rgba(248, 113, 113, 0.14); color: var(--c-fail); }
+    .pill-pass { background: rgba(245, 242, 240, 0.10); color: #F5F2F0; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .pill-fail { background: rgba(254, 46, 75, 0.14); color: var(--c-fail); border: 1px solid rgba(254, 46, 75, 0.35); }
     .table-wrap { overflow-x: auto; }
     .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     select {

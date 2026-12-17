@@ -3,10 +3,10 @@
 </p>
 
 <p align="center">
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-34d399?style=flat-square" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/Benchmarks-43%20Controlled%20Runs-38bdf8?style=flat-square" alt="43 Controlled Runs" />
-  <img src="https://img.shields.io/badge/Works%20With-Antigravity%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex-a78bfa?style=flat-square" alt="Cross-Agent Compatible" />
-  <img src="https://img.shields.io/badge/Telemetry-Zero-94a3b8?style=flat-square" alt="Zero Telemetry" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-1D1A1D?style=flat-square&labelColor=0F0E0E" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Benchmarks-73%20Controlled%20Runs-FE2E4B?style=flat-square&labelColor=0F0E0E" alt="73 Controlled Runs" />
+  <img src="https://img.shields.io/badge/Works%20With-Antigravity%20%C2%B7%20Claude%20Code%20%C2%B7%20Codex-4B4A4B?style=flat-square&labelColor=0F0E0E" alt="Cross-Agent Compatible" />
+  <img src="https://img.shields.io/badge/Telemetry-Zero-1D1A1D?style=flat-square&labelColor=0F0E0E" alt="Zero Telemetry" />
 </p>
 
 # zero-chatter
