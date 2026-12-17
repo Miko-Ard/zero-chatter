@@ -50,3 +50,22 @@ Untuk menjalankan 1 kombinasi spesifik dan mencatat ke `results.csv`:
 ```powershell
 node tools/run-benchmark.mjs --exp exp-1-baseline --task T1 --rep 1
 ```
+
+---
+
+## 4. Benchmark 2.0 (`n=10` Statistical Validation + Held-Out Hidden Tests)
+Untuk reproduksi validasi statistik (`benchmarks/results-v2.csv`) dengan `n=10`, telemetri mendalam (`planner_turns`, `tool_call_count`, `duplicate_file_reads`, `total_context_volume`, `weighted_cost_units`), dan **held-out hidden tests** (`benchmarks/hidden-tests/T1..T3.hidden.test.ts` yang baru disuntikkan setelah agent selesai):
+
+1. Siapkan direktori sandbox (`exp-1-baseline`, `exp-2a-natural`, `exp-2-rules`) di bawah `ZC_BENCH_ROOT` (default: `D:\antigravity-bench`).
+2. Jalankan dry-run verifikasi:
+   ```powershell
+   node tools/run-benchmark-v2.mjs --dry-run --bench-root "D:\antigravity-bench"
+   ```
+3. Jalankan validasi `T1` (`n=10`, 30 sesi):
+   ```powershell
+   node tools/run-benchmark-v2.mjs --model gemini-4-hydrogen-medium --effort medium --tasks T1 --reps 10
+   ```
+4. Definisi metrik di `benchmarks/results-v2.csv`:
+   - `total_tokens = uncached_input_tokens + output_tokens`
+   - `total_context_volume = uncached_input_tokens + cached_input_tokens + output_tokens`
+   - `weighted_cost_units = round(1.0 * uncached_input_tokens + 0.1 * cached_input_tokens + 4.0 * output_tokens)`

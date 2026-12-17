@@ -13,7 +13,7 @@
 
 **Cut AI coding agent token usage by 20%–37% and wall-clock duration by up to 46% — without degrading code quality or model reasoning.**
 
-`zero-chatter` is a lightweight, local-first execution kit (**201-word behavioral rules + optional RTK terminal filter + optional plain-Markdown memory bridge**) designed for **Antigravity CLI**, **Claude Code**, **OpenAI Codex CLI**, and **Cursor**. Instead of building a heavy new agent or running background LLMs, `zero-chatter` enforces silent, parallelized, verifiable execution directly inside the CLI you already use.
+`zero-chatter` is a lightweight, zero-dependency, local-first execution kit (**260–352 word behavioral rules + optional RTK terminal filter + optional plain-Markdown memory bridge**) designed for **Antigravity CLI**, **Claude Code**, **OpenAI Codex CLI**, **Cursor**, and **Windsurf**. Instead of building a heavy new agent or running background LLMs, `zero-chatter` enforces silent, parallelized, verifiable execution directly inside the CLI you already use.
 
 ---
 
@@ -36,9 +36,9 @@ AI coding agents burn tokens in three predictable ways:
 
 | Layer | Component | What It Does | When to Use |
 | :--- | :--- | :--- | :--- |
-| **Layer 1** *(Always-On)* | [`rules/antigravity-silent-rules.md`](./rules/antigravity-silent-rules.md) *(201 words / 1.35 KB)* | Enforces **independent parallel read batching**, **zero mid-turn narration**, a **mandatory 1-line warning** before destructive/config edits, and a **verifiable receipt** (`STATUS / CHANGED / VERIFY / RISK`). | **Every project** (`GEMINI.md`, `CLAUDE.md`, or `AGENTS.md`). |
+| **Layer 1** *(Always-On)* | [`rules/zero-chatter-natural.md`](./rules/zero-chatter-natural.md) *(260 words)* or [`rules/antigravity-silent-rules.md`](./rules/antigravity-silent-rules.md) *(352 words)* | Enforces **targeted range reads**, **independent parallel batching**, **zero mid-turn narration**, a **mandatory safety guardrail** before irreversible/config edits, and **objective verification** before claiming completion. | **Every project** (`GEMINI.md`, `CLAUDE.md`, `AGENTS.md`, or `.cursor/rules/zero-chatter.mdc`). |
 | **Layer 2** *(Optional)* | [`rtk-ai/rtk`](https://github.com/rtk-ai/rtk) | Compresses noisy CLI/terminal outputs (`git`, test runners, build logs) with **zero MCP schema overhead**. | **CLI-heavy projects** (Node.js, Python, Rust, Go). |
-| **Layer 3** *(Optional)* | [`obsidian-templates/`](./obsidian-templates/) *(3 plain `.md` files)* | `00-ARCHITECTURE.md`, `01-DECISION-LOG.md`, and `02-ACTIVE-TASK.md` in `docs/memory/`. **No Obsidian app required** — plain Markdown editable in VS Code, Notepad, or Obsidian. | **Large repos, multi-day work, or strict multi-part specs** (e.g., 3D rigging). |
+| **Layer 3** *(Optional)* | [`obsidian-templates/`](./obsidian-templates/) *(3 plain `.md` files)* | `00-ARCHITECTURE.md`, `01-DECISION-LOG.md`, and `02-ACTIVE-TASK.md` in `docs/memory/`. **Read-only on-demand** — no Obsidian app required (plain Markdown editable in VS Code, Notepad, or Obsidian). | **Large repos, multi-day work, or strict multi-part specs** (e.g., 3D rigging). |
 
 ### Verifiable Receipt Format
 Every completed task ends with a compact, auditable receipt. `STATUS: DONE` is strictly forbidden unless an objective verification command actually ran and passed:
@@ -53,9 +53,15 @@ NOTE: <optional, max 1 line next step if needed>
 
 ---
 
-## Empirical Benchmarks (43 Controlled Runs)
+## Empirical Benchmarks (73 Controlled Runs)
 
-All benchmarks were executed headlessly via `agy -p --output-format json` in fresh, isolated sessions with locked model (`gemini-4-hydrogen-medium`, `--effort medium`), identical prompts, and automated verification.
+All 73 runs (`36` Node.js/TS `n=3` pilot + `30` Node.js/TS `n=10` `T1` validation + `7` Roblox Studio MCP stress tests) were executed headlessly via `agy -p --output-format json` in fresh, isolated sessions with a locked model (`gemini-4-hydrogen-medium`, `--effort medium`), identical prompts, and automated verification.
+
+> **Metric Definitions & Scope Caveats:**
+> - **`Total Tokens`** = `uncached_input_tokens + output_tokens` (as reported by `agy --output-format json`).
+> - **`Total Context Vol`** = `uncached_input_tokens + cached_input_tokens + output_tokens` (full prompt volume processed across turns).
+> - **`Est. API Cost` (`weighted_cost_units`)** = `1.0 × uncached_input + 0.1 × cached_input + 4.0 × output` (relative cost index reflecting typical cached-read discount and output-token premium).
+> - **Limitations:** All 73 benchmark runs were measured on a single model/CLI (`gemini-4-hydrogen-medium` via Antigravity CLI). The `n=10` hidden-test validation covers `T1`, while the Roblox Studio MCP stress test is `n=1` (`r1`/`r2` on `RBX-T1`). Cross-model benchmarks (Claude Code / Codex) are welcome via PR.
 
 ### 1. Performance & Accuracy — Node.js/TypeScript Pilot (36 Runs, `n=3` Median & Range)
 
@@ -122,8 +128,8 @@ Tested directly against Roblox Studio via MCP on two real-world workloads:
 ---
 
 ### Honest Memory & Tooling Trade-Offs
-* **Why `Rules + RTK` wins on small–medium repos:** Adding only ~201 words of rules + zero-MCP CLI compression delivers **20%–31% fewer tokens** and **28%–40% faster runs** with zero extra file-read overhead.
-* **Break-even point for External Memory (`docs/memory/`):** On a small 25-file repo, forcing the agent to read 3 Markdown memory files + append a log entry adds I/O overhead (`+6.7%` on tiny `T3`). Its real value shines in **strict multi-part specs** (`RBX-T1`, preventing spec misses on the first try) and **large multi-session projects** where architecture maps stop blind directory scans.
+* **Why `Rules + RTK` wins on small–medium repos:** Adding lightweight behavioral rules + zero-MCP CLI compression delivers **20%–31% fewer tokens** and **28%–40% faster runs** with zero extra file-read overhead.
+* **Break-even point for External Memory (`docs/memory/`):** In the v1.0 pilot, forcing the agent to read 3 Markdown memory files + append a log entry on every task added I/O overhead (`+6.7%` on tiny `T3`, `0.0%` on `T2`). In **v1.3.0**, `OBSIDIAN-RULES-ADDENDUM.md` was updated to **read-only on-demand** so it is skipped on small edits and only loaded for multi-module work or strict multi-part specs (like `RBX-T1`, where it prevented spec misses on the first attempt).
 * **Why RTK isn't used in Roblox MCP:** `rtk` filters shell/terminal commands (`git`, `npm test`), whereas Roblox Studio workflows run through MCP tool calls (`execute_luau`, `script_read`).
 
 ---
@@ -142,16 +148,18 @@ npx github:Miko-Ard/zero-chatter
 ```
 
 #### Choose Your Mode
-| Mode | Benchmarked Savings | Final Output Style | Best For |
+| Mode | Benchmarked Savings (`n=10` `T1` / Pilot) | Final Output Style | Best For |
 | :--- | :---: | :--- | :--- |
-| **`Natural`** *(Default / Recommended)* | **-9.4% to -14.6% total** · **-12.4% to -31.9% context vol** | Clean, natural, full answer (no `STATUS/VERIFY` box) | Daily coding, data analysis, reports, & general Q&A |
-| **`Ultra-Slim Receipt`** | **-16.0% to -37.1% total** · **-32.8% to -37.6% context vol** | Compact 4-line `STATUS / CHANGED / VERIFY / RISK` receipt | Heavy coding sessions, CI/headless runs, tight token budgets |
+| **`Natural`** *(Default / Recommended)* | **-11.4% total** · **-25.0% context vol** · **-15.3% est. cost** | Clean, natural, full answer (no `STATUS/VERIFY` box) | Daily coding, data analysis, reports, & general Q&A |
+| **`Ultra-Slim Receipt`** | **-18.3% to -37.1% total** · **-34.7% context vol** · **-25.3% est. cost** | Compact 4-line `STATUS / CHANGED / VERIFY / RISK` receipt | Heavy coding sessions, CI/headless runs, tight token budgets |
 
-Or install / uninstall non-interactively with flags (uses managed blocks `<!-- zero-chatter:start -->` so your own rules are never duplicated or lost):
+Or install, inspect, preview, or uninstall non-interactively with flags (uses managed blocks `<!-- zero-chatter:start -->`, atomic writes, and automatic `.bak` backups on `--force`):
 ```bash
 npx github:Miko-Ard/zero-chatter --agent antigravity --mode natural               # clean natural output (default)
 npx github:Miko-Ard/zero-chatter --agent claude --mode ultra-slim --scope global  # max savings globally
 npx github:Miko-Ard/zero-chatter --agent cursor                                   # installs .cursor/rules/zero-chatter.mdc
+npx github:Miko-Ard/zero-chatter --agent antigravity --dry-run                    # preview changes without writing
+npx github:Miko-Ard/zero-chatter --agent antigravity --status                     # check active mode & docs/memory/
 npx github:Miko-Ard/zero-chatter --agent antigravity --uninstall                  # cleanly removes zero-chatter block
 ```
 

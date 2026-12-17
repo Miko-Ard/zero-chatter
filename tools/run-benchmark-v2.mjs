@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
-const BENCH_ROOT = 'D:\\antigravity-bench';
+let BENCH_ROOT = process.env.ZC_BENCH_ROOT || 'D:\\antigravity-bench';
 const BASE_COMMIT = '14eb119b78a8ca2f593f57b8bb13484e9de04f29';
 const RESULTS_CSV = path.join(REPO_ROOT, 'benchmarks', 'results-v2.csv');
 const RAW_LOGS_DIR = path.join(REPO_ROOT, 'benchmarks', 'raw-logs-v2');
@@ -49,13 +49,16 @@ function parseArgs(argv) {
     reps: 3,
     exps: 'exp-1-baseline,exp-2a-natural,exp-2-rules',
     tasks: 'T1,T2,T3',
+    benchRoot: BENCH_ROOT,
   };
   for (let i = 0; i < argv.length; i++) {
     const t = argv[i];
     if (t === '--help' || t === '-h') args.help = true;
     else if (t === '--dry-run') args.dryRun = true;
     else if (t === '--force') args.force = true;
-    else if (t.startsWith('--') && argv[i + 1]) {
+    else if (t === '--bench-root' && argv[i + 1]) {
+      args.benchRoot = argv[++i];
+    } else if (t.startsWith('--') && argv[i + 1]) {
       args[t.slice(2)] = argv[++i];
     } else {
       console.error(`Unknown or incomplete flag: ${t}`);
@@ -77,8 +80,9 @@ Options:
   --effort <lvl>   Thinking effort (default: medium)
   --reps <n>       Repetitions per cell (default: 3)
   --exps <list>    Comma-separated experiments (default: exp-1-baseline,exp-2a-natural,exp-2-rules)
-  --tasks <list>   Comma-separated tasks (default: T1,T2,T3)
-  --dry-run        Run 1 short verification session without writing CSV
+  --tasks <list>      Comma-separated tasks (default: T1,T2,T3)
+  --bench-root <dir>  Sandbox root directory (default: ZC_BENCH_ROOT or D:\antigravity-bench)
+  --dry-run           Run 1 short verification session without writing CSV
   --force          Re-run even if run_id already exists in results-v2.csv
   -h, --help       Show this help
 `);
@@ -234,9 +238,7 @@ function runSingleSession({ expName, model, effort, taskId, rep, dryRun = false,
     return;
   }
 
-  if (!dryRun) {
-    resetWorkspace(expDir, expName);
-  } else {
+  if (dryRun) {
     assertSafeSandboxDir(expDir, expName);
   }
 
@@ -259,6 +261,9 @@ function runSingleSession({ expName, model, effort, taskId, rep, dryRun = false,
   let proc;
   let jsonLine;
   for (let attempt = 0; attempt <= MAX_CLI_RETRIES; attempt++) {
+    if (!dryRun) {
+      resetWorkspace(expDir, expName);
+    }
     if (attempt > 0) {
       console.log(`[RETRY ${attempt}/${MAX_CLI_RETRIES}] ${runId} waiting 5s...`);
       sleepMs(5000);
@@ -349,6 +354,8 @@ function main() {
     printHelp();
     return;
   }
+
+  BENCH_ROOT = path.resolve(args.benchRoot);
 
   const exps = args.exps.split(',').map((s) => s.trim()).filter(Boolean);
   const tasks = args.tasks.split(',').map((s) => s.trim()).filter(Boolean);
