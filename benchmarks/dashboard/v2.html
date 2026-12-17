@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero Chatter — Benchmark 2.0 (n=10 Statistical Validation)</title>
+  <title>Zero Chatter â€” Benchmark 2.0 (n=10 Statistical Validation)</title>
   <style>
     :root {
       --bg: #0F0E0E;
@@ -15,7 +15,7 @@
       --c-base: #E8E4E1;
       --c-nat: #8C8689;
       --c-slim: #FE2E4B;
-      --c-fail: #FF788B;
+      --c-soft: #FF788B;
     }
     * { box-sizing: border-box; }
     body {
@@ -28,121 +28,51 @@
     }
     .container { max-width: 1240px; margin: 0 auto; }
     header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
     }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; font-weight: 500; }
     .subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
     .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--muted);
+      display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border); font-size: 0.8rem; color: var(--muted);
     }
     .btn {
-      cursor: pointer;
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.82rem;
-      text-decoration: none;
+      cursor: pointer; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 0.82rem; text-decoration: none;
     }
     .btn:hover { border-color: var(--c-slim); }
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-    .kpi-label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .kpi-label { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
     .kpi-value { font-size: 1.55rem; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
     .kpi-note { color: var(--muted); font-size: 0.8rem; }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-    h2 { margin: 0 0 12px; font-size: 1.05rem; font-weight: 600; }
-    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; font-size: 0.82rem; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    h2 { margin: 0 0 12px; font-size: 1.02rem; font-weight: 600; }
+    .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; font-size: 0.82rem; color: var(--muted); }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
     .bar-row {
-      display: grid;
-      grid-template-columns: 155px 1fr 165px;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 9px;
-      font-size: 0.8rem;
-      font-variant-numeric: tabular-nums;
+      display: grid; grid-template-columns: 115px 1fr 165px; align-items: center;
+      gap: 10px; margin-bottom: 9px; font-size: 0.8rem; font-variant-numeric: tabular-nums;
     }
-    .bar-track {
-      position: relative;
-      height: 18px;
-      background: var(--surface-2);
-      border-radius: 4px;
-      overflow: hidden;
-    }
+    .bar-track { position: relative; height: 18px; background: var(--surface-2); border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 4px; }
-    .bar-iqr {
-      position: absolute;
-      top: 7px;
-      height: 4px;
-      background: rgba(255, 255, 255, 0.55);
-      border-radius: 2px;
-    }
+    .bar-iqr { position: absolute; top: 7px; height: 4px; background: rgba(255, 255, 255, 0.65); border-radius: 2px; }
     .bar-val { text-align: right; white-space: nowrap; }
-    .delta-good { color: #FF788B; font-weight: 600; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      font-variant-numeric: tabular-nums;
-    }
-    th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .delta-good { color: var(--c-soft); font-weight: 600; }
+    svg.chart { width: 100%; height: auto; display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
     td.num, th.num { text-align: right; }
     tr:hover td { background: rgba(255, 255, 255, 0.02); }
-    .pill {
-      display: inline-block;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
     .pill-pass { background: rgba(245, 242, 240, 0.10); color: #F5F2F0; border: 1px solid rgba(255, 255, 255, 0.14); }
-    .pill-fail { background: rgba(254, 46, 75, 0.14); color: var(--c-fail); border: 1px solid rgba(254, 46, 75, 0.35); }
     .table-wrap { overflow-x: auto; }
     .finding {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-left: 3px solid var(--c-slim);
-      background: var(--surface-2);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.84rem;
-      color: var(--muted);
+      margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--c-slim);
+      background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 0.84rem; color: var(--muted);
     }
     .finding strong { color: var(--text); }
   </style>
@@ -151,17 +81,14 @@
   <div class="container">
     <header>
       <div>
-        <h1>Zero Chatter — Benchmark 2.0 (n=10 Validation)</h1>
-        <p class="subtitle">Task T1 · 30 Controlled Runs · Held-Out Hidden Tests + Deep Telemetry · Model: <code>gemini-4-hydrogen-medium</code></p>
+        <h1>Zero Chatter â€” Benchmark 2.0 (n=10 Validation)</h1>
+        <p class="subtitle">Task T1 Â· 30 Controlled Runs Â· Held-Out Hidden Tests + Deep Telemetry Â· Model: <code>gemini-4-hydrogen-medium</code></p>
       </div>
       <div class="controls">
-        <a class="btn" href="./index.html">← Pilot (36 Sesi)</a>
-        <a class="btn" href="./roblox.html">Roblox Studio →</a>
+        <a class="btn" href="./index.html">â† Pilot (36 Sesi)</a>
+        <a class="btn" href="./roblox.html">Roblox Studio â†’</a>
         <span class="badge" id="dataSourceBadge">Source: Loading...</span>
-        <label class="btn">
-          Load CSV
-          <input type="file" id="csvFileInput" accept=".csv" hidden />
-        </label>
+        <label class="btn">Load CSV<input type="file" id="csvFileInput" accept=".csv" hidden /></label>
       </div>
     </header>
 
@@ -169,43 +96,101 @@
 
     <div class="grid-2">
       <section class="card">
-        <h2>T1 Median Total Tokens (with IQR Q1–Q3)</h2>
-        <div class="legend" id="legend"></div>
-        <div id="tokenChart"></div>
-        <h2 style="margin-top:20px;">T1 Median Total Context Volume</h2>
-        <div id="ctxChart"></div>
+        <h2>Total Tokens Across Repetitions (r1 â†’ r10)</h2>
+        <div class="legend" id="legend1"></div>
+        <div id="lineChart"></div>
       </section>
       <section class="card">
-        <h2>T1 Median Est. API Cost &amp; Duration</h2>
-        <div id="costChart"></div>
-        <h2 style="margin-top:20px;">T1 Median Duration (seconds)</h2>
-        <div id="durChart"></div>
+        <h2>IQR Distribution (Min Â· Q1 Â· Median Â· Q3 Â· Max)</h2>
+        <div class="legend" id="legend2"></div>
+        <div id="boxChart"></div>
         <div class="finding">
           <strong>Non-Overlapping IQR Proof:</strong> Even Q3 of <code>Natural</code> (45,236) and Q3 of <code>Ultra-Slim</code> (44,002) sit completely below Q1 of <code>Baseline</code> (47,523), with <strong>30/30 (100%)</strong> passing both public and held-out hidden tests.
         </div>
       </section>
     </div>
 
+    <div class="grid-2">
+      <section class="card">
+        <h2>Median Total Tokens &amp; Context Volume</h2>
+        <div id="tokenChart"></div>
+        <h2 style="margin-top:20px;">Median Total Context Volume (Uncached + Cached + Output)</h2>
+        <div id="ctxChart"></div>
+      </section>
+      <section class="card">
+        <h2>Median Est. API Cost &amp; Wall-Clock Duration</h2>
+        <div id="costChart"></div>
+        <h2 style="margin-top:20px;">Median Duration (seconds)</h2>
+        <div id="durChart"></div>
+      </section>
+    </div>
+
     <section class="card" style="margin-bottom: 24px;">
       <h2>Aggregated T1 Statistics (n=10 per configuration)</h2>
-      <div class="table-wrap">
-        <table id="summaryTable"></table>
-      </div>
+      <div class="table-wrap"><table id="summaryTable"></table></div>
     </section>
 
     <section class="card">
       <h2>Raw T1 Session Telemetry (30 Runs)</h2>
-      <div class="table-wrap">
-        <table id="rawTable"></table>
-      </div>
+      <div class="table-wrap"><table id="rawTable"></table></div>
     </section>
   </div>
 
+  <script id="embeddedCsv" type="text/plain">run_id,timestamp,experiment,model_name,effort,task_id,repetition,uncached_input_tokens,cached_input_tokens,output_tokens,thinking_tokens,total_tokens,total_context_volume,weighted_cost_units,planner_turns,tool_call_count,duplicate_file_reads,duration_sec,public_test_pass,hidden_test_pass,receipt_compliant,notes
+exp-1-baseline_gemini4hydro_T1_r1,2026-12-16T18:04:54.928Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,1,42123,179643,6280,2967,48403,228046,85207,8,16,0,57.82,PASS,PASS,N/A,conv=d9add5af-b4fe-4717-88a6-90e82d8c63af
+exp-2a-natural_gemini4hydro_T1_r1,2026-12-16T18:05:49.167Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,1,34785,108799,5275,2396,40060,148859,66765,6,13,0,43.28,PASS,PASS,N/A,conv=6113a0c6-1d0a-4e64-821e-76ba8856ad39
+exp-2-rules_gemini4hydro_T1_r1,2026-12-16T18:06:32.832Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,1,31347,86021,3977,1568,35324,121345,55857,5,11,0,32.89,PASS,PASS,true,conv=6b3029fd-5919-4068-a2b9-b42eebff980a
+exp-1-baseline_gemini4hydro_T2_r1,2026-12-16T18:07:57.931Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T2,1,47022,247939,9746,5133,56768,304707,110800,11,22,0,77.43,FAIL,SKIP_FAIL,N/A,conv=4a5a5581-46b9-43d7-9a20-abb06fe2b0d8; failed=npm test
+exp-2a-natural_gemini4hydro_T2_r1,2026-12-16T18:09:04.131Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T2,1,38918,148268,8801,3873,47719,195987,88949,8,18,0,57.59,FAIL,SKIP_FAIL,N/A,conv=cb04da3f-3777-44d9-9f68-d28ef053d221; failed=npm test
+exp-2-rules_gemini4hydro_T2_r1,2026-12-16T18:10:06.705Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T2,1,36609,145942,7501,3932,44110,190052,81207,8,17,0,54.14,FAIL,SKIP_FAIL,true,conv=a570dd5a-7dcf-4424-a3ec-40bbdcc5b46b; failed=npm test
+exp-1-baseline_gemini4hydro_T3_r1,2026-12-16T18:10:41.016Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T3,1,20913,48132,3864,1966,24777,72909,41182,4,10,0,26.67,FAIL,SKIP_FAIL,N/A,conv=a1ce2c7e-1857-4e7b-9e16-c88e87f8e1c8; failed=npm test
+exp-2a-natural_gemini4hydro_T3_r1,2026-12-16T18:11:17.418Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T3,1,23622,63790,3636,1475,27258,91048,44545,5,11,0,28.66,FAIL,SKIP_FAIL,N/A,conv=7ad44e33-66e8-495c-af86-26c5b3c23ae8; failed=npm test
+exp-2-rules_gemini4hydro_T3_r1,2026-12-16T18:11:49.594Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T3,1,20779,49687,3326,1718,24105,73792,39052,4,10,0,24.41,FAIL,SKIP_FAIL,true,conv=399b6c59-5323-493e-99e4-39ac06d582ef; failed=npm test
+exp-1-baseline_gemini4hydro_T1_r2,2026-12-16T18:12:55.473Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,2,40991,151910,6313,3141,47304,199214,81434,7,15,0,55.04,PASS,PASS,N/A,conv=08acc72f-ab28-4248-b310-9997df4ba8f4
+exp-2a-natural_gemini4hydro_T1_r2,2026-12-16T18:13:50.507Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,2,37481,142936,5370,2215,42851,185787,73255,7,16,0,44.06,PASS,PASS,N/A,conv=6ea59720-1649-4569-8ef0-1cbe5a001f42
+exp-2-rules_gemini4hydro_T1_r2,2026-12-16T18:14:42.477Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,2,35224,94099,4512,2072,39736,133835,62682,5,12,0,41.10,PASS,PASS,true,conv=12145f8f-2003-41c0-a911-7e2009f80860
+exp-1-baseline_gemini4hydro_T2_r2,2026-12-16T18:15:59.095Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T2,2,48055,249004,9408,3957,57463,306467,110587,11,23,0,68.86,FAIL,SKIP_FAIL,N/A,conv=9e1aa7d7-d55a-43c4-9cfe-c61ba1b02cb5; failed=npm test
+exp-2a-natural_gemini4hydro_T2_r2,2026-12-16T18:17:02.139Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T2,2,40670,159155,7783,3706,48453,207608,87718,8,18,0,54.92,FAIL,SKIP_FAIL,N/A,conv=9da1ff01-13fd-4b26-b917-359f084f5a0a; failed=npm test
+exp-2-rules_gemini4hydro_T2_r2,2026-12-16T18:18:15.367Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T2,2,43030,187914,10192,3966,53222,241136,102589,9,20,0,64.80,FAIL,SKIP_FAIL,true,conv=fa8d9e45-e55a-46cf-95c7-1d48b60877a4; failed=npm test
+exp-1-baseline_gemini4hydro_T3_r2,2026-12-16T18:18:51.081Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T3,2,27150,73768,2990,1039,30140,103908,46487,6,12,0,27.84,FAIL,SKIP_FAIL,N/A,conv=c3c73c2d-a884-4c30-9909-e8e93628a064; failed=npm test
+exp-2a-natural_gemini4hydro_T3_r2,2026-12-16T18:19:30.069Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T3,2,27961,76198,3709,1679,31670,107868,50417,6,11,0,31.13,FAIL,SKIP_FAIL,N/A,conv=18f81156-a40d-4acd-abe5-afdf3d77fa3e; failed=npm test
+exp-2-rules_gemini4hydro_T3_r2,2026-12-16T18:20:06.078Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T3,2,25398,62314,3724,2220,29122,91436,46525,5,11,0,28.38,FAIL,SKIP_FAIL,true,conv=b0afb159-7918-44a4-a8b6-78d12b03ef40; failed=npm test
+exp-1-baseline_gemini4hydro_T1_r3,2026-12-16T18:21:04.780Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,3,40137,147548,6038,2825,46175,193723,79044,7,18,0,47.94,PASS,PASS,N/A,conv=e97ff963-9c6c-4c11-a0fe-d0bac387af99
+exp-2a-natural_gemini4hydro_T1_r3,2026-12-16T18:22:09.885Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,3,39119,129923,5386,2286,44505,174428,73655,6,16,0,54.17,PASS,PASS,N/A,conv=72d9a09c-6019-43da-9e5f-80ed97dea41a
+exp-2-rules_gemini4hydro_T1_r3,2026-12-16T18:23:03.828Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,3,34532,109284,5479,2998,40011,149295,67376,6,11,0,43.30,PASS,PASS,true,conv=219e20a5-3bde-4f1f-8262-c643c98abe35
+exp-1-baseline_gemini4hydro_T2_r3,2026-12-16T18:24:10.681Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T2,3,38957,169770,8922,4254,47879,217649,91622,8,18,0,58.85,FAIL,SKIP_FAIL,N/A,conv=7cd623e3-709c-412e-91e5-014e548fe2a2; failed=npm test
+exp-2a-natural_gemini4hydro_T2_r3,2026-12-16T18:25:37.036Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T2,3,47627,268594,9334,4546,56961,325555,111822,11,21,0,78.03,FAIL,SKIP_FAIL,N/A,conv=a71bcd70-5255-45e2-99eb-e7f55fcd5783; failed=npm test
+exp-2-rules_gemini4hydro_T2_r3,2026-12-16T18:26:27.555Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T2,3,32876,100099,6539,2943,39415,139514,69042,6,16,0,42.42,FAIL,SKIP_FAIL,true,conv=b906bf18-3e38-4bfa-83eb-1e672441ef92; failed=npm test
+exp-1-baseline_gemini4hydro_T3_r3,2026-12-16T18:27:02.787Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T3,3,22933,61956,3326,1301,26259,88215,42433,5,11,0,27.35,FAIL,SKIP_FAIL,N/A,conv=bdf83f98-9ed9-4a69-a2c2-abff60df5d56; failed=npm test
+exp-2a-natural_gemini4hydro_T3_r3,2026-12-16T18:27:36.487Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T3,3,20680,49410,3405,1586,24085,73495,39241,4,11,0,25.74,FAIL,SKIP_FAIL,N/A,conv=4880747c-201f-4eab-8c15-fe8ca9ca6de9; failed=npm test
+exp-2-rules_gemini4hydro_T3_r3,2026-12-16T18:28:10.660Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T3,3,22874,47745,3573,2082,26447,74192,41941,4,10,0,25.96,FAIL,SKIP_FAIL,true,conv=3736cedd-6cb3-4a9b-84f5-541559fa88bd; failed=npm test
+exp-1-baseline_gemini4hydro_T1_r4,2026-12-16T19:33:32.571Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,4,44799,191829,6284,2998,51083,242912,89118,9,19,0,54.27,PASS,PASS,N/A,conv=56183f07-aeb1-40fa-8df8-15170a0dce9b
+exp-2a-natural_gemini4hydro_T1_r4,2026-12-16T19:34:25.348Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,4,65550,131140,4743,1707,70293,201433,97636,8,13,0,42.79,PASS,PASS,N/A,conv=d3ed50d1-0497-4034-a1dd-4c142a5de8b9
+exp-2-rules_gemini4hydro_T1_r4,2026-12-16T19:35:24.400Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,4,42674,188560,6290,3504,48964,237524,86690,8,15,0,48.44,PASS,PASS,true,conv=c1d51aa2-3fe1-46c2-93ad-49baff89d0d9
+exp-1-baseline_gemini4hydro_T1_r5,2026-12-16T19:36:32.606Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,5,46207,208707,8059,4735,54266,262973,99314,9,17,0,57.73,PASS,PASS,N/A,conv=b353e32d-1586-4961-b7ac-4f373571f4a4
+exp-2a-natural_gemini4hydro_T1_r5,2026-12-16T19:37:31.872Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,5,39303,139863,6176,3030,45479,185342,77993,7,15,0,49.04,PASS,PASS,N/A,conv=c9171b3d-32d8-425d-a4fc-967d07ae916d
+exp-2-rules_gemini4hydro_T1_r5,2026-12-16T19:38:25.478Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,5,41495,152194,5263,2574,46758,198952,77766,7,15,0,43.58,PASS,PASS,true,conv=2df72d0c-7272-468c-b679-348e52b03321
+exp-1-baseline_gemini4hydro_T1_r6,2026-12-16T19:39:22.264Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,6,39887,161452,6198,2563,46085,207537,80824,8,19,0,46.76,PASS,PASS,N/A,conv=78d1c2a7-1821-4338-90f5-05efe0aa23dc
+exp-2a-natural_gemini4hydro_T1_r6,2026-12-16T19:40:17.121Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,6,35299,110951,5244,2142,40543,151494,67370,6,14,0,45.18,PASS,PASS,N/A,conv=62f18d90-13a6-44d8-a1ba-c8cb90fe5380
+exp-2-rules_gemini4hydro_T1_r6,2026-12-16T19:41:15.208Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,6,38763,144786,6569,3998,45332,190118,79518,7,18,0,48.17,PASS,PASS,true,conv=a5c218b5-7fdc-4fce-bd7a-166a5b0f5fb7
+exp-1-baseline_gemini4hydro_T1_r7,2026-12-16T19:42:13.044Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,7,42557,190426,6263,3170,48820,239246,86652,9,18,0,48.02,PASS,PASS,N/A,conv=23de4367-4fa3-4133-b6c9-3f86be0770dc
+exp-2a-natural_gemini4hydro_T1_r7,2026-12-16T19:43:11.858Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,7,40728,155532,6861,3848,47589,203121,83725,7,17,0,49.01,PASS,PASS,N/A,conv=c8bd9a28-e6e7-4a5c-8d0c-01a8bf7420e2
+exp-2-rules_gemini4hydro_T1_r7,2026-12-16T19:43:58.780Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,7,34349,118452,4934,2276,39283,157735,65930,6,11,0,37.09,PASS,PASS,true,conv=8000aa45-5c4a-4499-b215-1a56a956ca57
+exp-1-baseline_gemini4hydro_T1_r8,2026-12-16T19:45:01.671Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,8,47076,206772,6314,3056,53390,260162,93009,9,18,0,53.05,PASS,PASS,N/A,conv=4c803f03-9240-4cf5-92af-1d88fd0b65f4
+exp-2a-natural_gemini4hydro_T1_r8,2026-12-16T19:45:50.850Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,8,36921,134106,5216,2123,42137,176243,71196,7,13,0,39.11,PASS,PASS,N/A,conv=e8cc328f-764b-4378-a576-0cc7ff0755a6
+exp-2-rules_gemini4hydro_T1_r8,2026-12-16T19:46:37.023Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,8,35526,116233,4129,1837,39655,155888,63665,6,12,0,35.99,PASS,PASS,true,conv=5e6aa0fc-e2fc-4194-9f4c-5e14d1363ae1
+exp-1-baseline_gemini4hydro_T1_r9,2026-12-16T19:47:39.616Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,9,40624,159803,7556,4203,48180,207983,86828,8,18,0,52.38,PASS,PASS,N/A,conv=c383d855-4688-4dfa-b9aa-0d81e7d5e09f
+exp-2a-natural_gemini4hydro_T1_r9,2026-12-16T19:48:31.312Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,9,35135,115245,7190,4131,42325,157570,75420,6,16,0,41.05,PASS,PASS,N/A,conv=4c7b80cd-9d08-49bc-8047-211f47b90474
+exp-2-rules_gemini4hydro_T1_r9,2026-12-16T19:49:15.206Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,9,32107,109164,4903,2531,37010,146174,62635,6,14,0,32.96,PASS,PASS,true,conv=c7a27f32-8454-4f48-bb9c-52b76aa8c5e1
+exp-1-baseline_gemini4hydro_T1_r10,2026-12-16T19:50:16.978Z,exp-1-baseline,gemini-4-hydrogen-medium,medium,T1,10,43114,192259,6646,3617,49760,242019,88924,9,19,0,51.28,PASS,PASS,N/A,conv=8c8ef363-e92c-4f66-8717-55a4130575cf
+exp-2a-natural_gemini4hydro_T1_r10,2026-12-16T19:51:03.215Z,exp-2a-natural,gemini-4-hydrogen-medium,medium,T1,10,38182,119475,5115,1875,43297,162772,70590,6,17,0,35.80,PASS,PASS,N/A,conv=bafebb90-dc5d-456b-831e-f04200fc3ed6
+exp-2-rules_gemini4hydro_T1_r10,2026-12-16T19:51:47.736Z,exp-2-rules,gemini-4-hydrogen-medium,medium,T1,10,32647,87688,5161,2703,37808,125496,62060,5,12,0,34.21,PASS,PASS,true,conv=3eb28da5-a45f-4235-b17a-6dce7fbe60b0</script>
+
   <script>
     const EXPS = [
-      { id: 'exp-1-baseline', label: 'Baseline', color: 'var(--c-base)' },
-      { id: 'exp-2a-natural', label: 'Natural', color: 'var(--c-nat)' },
-      { id: 'exp-2-rules', label: 'Ultra-Slim', color: 'var(--c-slim)' },
+      { id: 'exp-1-baseline', label: 'Baseline', color: '#E8E4E1' },
+      { id: 'exp-2a-natural', label: 'Natural', color: '#8C8689' },
+      { id: 'exp-2-rules', label: 'Ultra-Slim', color: '#FE2E4B' },
     ];
 
     function parseCsv(text) {
@@ -242,6 +227,70 @@
 
     function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
 
+    function renderLineChart(rows) {
+      const W = 560, H = 250, padL = 54, padR = 16, padT = 16, padB = 30;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const vals = rows.map(r => r.total_tokens);
+      const minV = Math.floor(Math.min(...vals) / 5000) * 5000;
+      const maxV = Math.ceil(Math.max(...vals) / 5000) * 5000;
+      const xFor = rep => padL + ((rep - 1) / 9) * plotW;
+      const yFor = v => padT + plotH - ((v - minV) / (maxV - minV || 1)) * plotH;
+
+      let grid = '';
+      for (let i = 0; i <= 4; i++) {
+        const v = minV + ((maxV - minV) * i) / 4;
+        const y = yFor(v);
+        grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.08)" />`;
+        grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#9B9598" font-size="10" font-family="monospace">${Math.round(v/1000)}k</text>`;
+      }
+      for (let r = 1; r <= 10; r++) {
+        const x = xFor(r);
+        grid += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#9B9598" font-size="10" font-family="monospace">r${r}</text>`;
+      }
+
+      let series = '';
+      for (const exp of EXPS) {
+        const pts = rows.filter(r => r.experiment === exp.id).sort((a, b) => a.repetition - b.repetition);
+        const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${xFor(p.repetition).toFixed(1)} ${yFor(p.total_tokens).toFixed(1)}`).join(' ');
+        series += `<path d="${pathD}" fill="none" stroke="${exp.color}" stroke-width="2.2" />`;
+        for (const p of pts) {
+          series += `<circle cx="${xFor(p.repetition).toFixed(1)}" cy="${yFor(p.total_tokens).toFixed(1)}" r="3.5" fill="${exp.color}"><title>${exp.label} r${p.repetition}: ${fmt(p.total_tokens)} tokens</title></circle>`;
+        }
+      }
+      document.getElementById('lineChart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${grid}${series}</svg>`;
+    }
+
+    function renderBoxChart(rows) {
+      const W = 560, H = 175, padL = 92, padR = 20, padT = 14, padB = 28;
+      const plotW = W - padL - padR;
+      const vals = rows.map(r => r.total_tokens);
+      const minV = Math.floor(Math.min(...vals) / 5000) * 5000;
+      const maxV = Math.ceil(Math.max(...vals) / 5000) * 5000;
+      const xFor = v => padL + ((v - minV) / (maxV - minV || 1)) * plotW;
+
+      let svg = '';
+      for (let i = 0; i <= 4; i++) {
+        const v = minV + ((maxV - minV) * i) / 4;
+        const x = xFor(v);
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="rgba(255,255,255,0.08)" />`;
+        svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" fill="#9B9598" font-size="10" font-family="monospace">${Math.round(v/1000)}k</text>`;
+      }
+
+      EXPS.forEach((exp, idx) => {
+        const arr = rows.filter(r => r.experiment === exp.id).map(r => r.total_tokens);
+        const mn = Math.min(...arr), mx = Math.max(...arr);
+        const q1 = quantile(arr, 0.25), med = quantile(arr, 0.5), q3 = quantile(arr, 0.75);
+        const cy = padT + 26 + idx * 44;
+        svg += `<text x="${padL - 10}" y="${cy + 4}" text-anchor="end" fill="#F5F2F0" font-size="11">${exp.label}</text>`;
+        svg += `<line x1="${xFor(mn)}" y1="${cy}" x2="${xFor(mx)}" y2="${cy}" stroke="${exp.color}" stroke-opacity="0.55" stroke-width="1.5" />`;
+        svg += `<line x1="${xFor(mn)}" y1="${cy - 6}" x2="${xFor(mn)}" y2="${cy + 6}" stroke="${exp.color}" stroke-opacity="0.7" stroke-width="1.5" />`;
+        svg += `<line x1="${xFor(mx)}" y1="${cy - 6}" x2="${xFor(mx)}" y2="${cy + 6}" stroke="${exp.color}" stroke-opacity="0.7" stroke-width="1.5" />`;
+        svg += `<rect x="${xFor(q1)}" y="${cy - 11}" width="${Math.max(4, xFor(q3) - xFor(q1))}" height="22" rx="4" fill="${exp.color}" fill-opacity="0.28" stroke="${exp.color}" stroke-width="1.5" />`;
+        svg += `<line x1="${xFor(med)}" y1="${cy - 12}" x2="${xFor(med)}" y2="${cy + 12}" stroke="#FFFFFF" stroke-width="2.2" />`;
+      });
+      document.getElementById('boxChart').innerHTML = `<svg class="chart" viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+    }
+
     function render(allRows, sourceLabel) {
       const rows = allRows.filter((r) => r.task_id === 'T1');
       document.getElementById('dataSourceBadge').textContent = `Source: ${sourceLabel} (${rows.length} T1 rows)`;
@@ -250,15 +299,18 @@
       const hidPass = rows.filter((r) => r.hidden_test_pass === 'PASS').length;
 
       document.getElementById('kpiStrip').innerHTML = `
-        <div class="card"><div class="kpi-label">T1 Validation Runs</div><div class="kpi-value">${rows.length}</div><div class="kpi-note">3 configs × n=10 repetitions</div></div>
-        <div class="card"><div class="kpi-label">Public &amp; Hidden Pass</div><div class="kpi-value">${pubPass}/${rows.length} · ${hidPass}/${rows.length}</div><div class="kpi-note">100% held-out edge-case pass</div></div>
-        <div class="card"><div class="kpi-label">Natural Mode (n=10)</div><div class="kpi-value" style="color:var(--c-nat)">-11.4% · -25.0%</div><div class="kpi-note">Total tokens · Context volume</div></div>
-        <div class="card"><div class="kpi-label">Ultra-Slim Mode (n=10)</div><div class="kpi-value" style="color:var(--c-slim)">-18.3% · -34.7%</div><div class="kpi-note">Total tokens · Context volume</div></div>
+        <div class="card"><div class="kpi-label">T1 Validation Runs</div><div class="kpi-value">${rows.length}</div><div class="kpi-note">3 configs Ã— n=10 repetitions</div></div>
+        <div class="card"><div class="kpi-label">Public &amp; Hidden Pass</div><div class="kpi-value">${pubPass}/${rows.length} Â· ${hidPass}/${rows.length}</div><div class="kpi-note">100% held-out edge-case pass</div></div>
+        <div class="card"><div class="kpi-label">Natural Mode (n=10)</div><div class="kpi-value" style="color:var(--c-nat)">-11.4% Â· -25.0%</div><div class="kpi-note">Total tokens Â· Context volume</div></div>
+        <div class="card"><div class="kpi-label">Ultra-Slim Mode (n=10)</div><div class="kpi-value" style="color:var(--c-slim)">-18.3% Â· -34.7%</div><div class="kpi-note">Total tokens Â· Context volume</div></div>
       `;
 
-      document.getElementById('legend').innerHTML = EXPS.map((e) =>
-        `<span><i class="dot" style="background:${e.color}"></i>${e.label}</span>`
-      ).join('');
+      const legHtml = EXPS.map((e) => `<span><i class="dot" style="background:${e.color}"></i>${e.label}</span>`).join('');
+      document.getElementById('legend1').innerHTML = legHtml;
+      document.getElementById('legend2').innerHTML = legHtml;
+
+      renderLineChart(rows);
+      renderBoxChart(rows);
 
       const baseRows = rows.filter((r) => r.experiment === 'exp-1-baseline');
       const baseTot = quantile(baseRows.map((r) => r.total_tokens), 0.5);
@@ -288,42 +340,16 @@
         const dCost = exp.id === 'exp-1-baseline' ? 'base' : `<span class="delta-good">${(((costMed - baseCost) / baseCost) * 100).toFixed(1)}%</span>`;
         const dDur = exp.id === 'exp-1-baseline' ? 'base' : `<span class="delta-good">${(((dMed - baseDur) / baseDur) * 100).toFixed(1)}%</span>`;
 
-        tokHtml += `
-          <div class="bar-row">
-            <span>${exp.label}</span>
-            <div class="bar-track" title="IQR ${fmt(tQ1)}–${fmt(tQ3)}">
-              <div class="bar-fill" style="width:${(tMed / maxTot) * 100}%; background:${exp.color}"></div>
-              <div class="bar-iqr" style="left:${(tQ1 / maxTot) * 100}%; width:${Math.max(2, ((tQ3 - tQ1) / maxTot) * 100)}%"></div>
-            </div>
-            <span class="bar-val">${fmt(tMed)} (${dTot})</span>
-          </div>`;
-
-        ctxHtml += `
-          <div class="bar-row">
-            <span>${exp.label}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${(cMed / maxCtx) * 100}%; background:${exp.color}"></div></div>
-            <span class="bar-val">${fmt(cMed)} (${dCtx})</span>
-          </div>`;
-
-        costHtml += `
-          <div class="bar-row">
-            <span>${exp.label}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${(costMed / maxCost) * 100}%; background:${exp.color}"></div></div>
-            <span class="bar-val">${fmt(costMed)} (${dCost})</span>
-          </div>`;
-
-        durHtml += `
-          <div class="bar-row">
-            <span>${exp.label}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${(dMed / maxDur) * 100}%; background:${exp.color}"></div></div>
-            <span class="bar-val">${dMed.toFixed(2)}s (${dDur})</span>
-          </div>`;
+        tokHtml += `<div class="bar-row"><span>${exp.label}</span><div class="bar-track"><div class="bar-fill" style="width:${(tMed / maxTot) * 100}%; background:${exp.color}"></div><div class="bar-iqr" style="left:${(tQ1 / maxTot) * 100}%; width:${Math.max(2, ((tQ3 - tQ1) / maxTot) * 100)}%"></div></div><span class="bar-val">${fmt(tMed)} (${dTot})</span></div>`;
+        ctxHtml += `<div class="bar-row"><span>${exp.label}</span><div class="bar-track"><div class="bar-fill" style="width:${(cMed / maxCtx) * 100}%; background:${exp.color}"></div></div><span class="bar-val">${fmt(cMed)} (${dCtx})</span></div>`;
+        costHtml += `<div class="bar-row"><span>${exp.label}</span><div class="bar-track"><div class="bar-fill" style="width:${(costMed / maxCost) * 100}%; background:${exp.color}"></div></div><span class="bar-val">${fmt(costMed)} (${dCost})</span></div>`;
+        durHtml += `<div class="bar-row"><span>${exp.label}</span><div class="bar-track"><div class="bar-fill" style="width:${(dMed / maxDur) * 100}%; background:${exp.color}"></div></div><span class="bar-val">${dMed.toFixed(2)}s (${dDur})</span></div>`;
 
         summary.push({
           exp, n: sub.length,
           pub: sub.filter((r) => r.public_test_pass === 'PASS').length,
           hid: sub.filter((r) => r.hidden_test_pass === 'PASS').length,
-          tMed, iqr: `${fmt(tQ1)}–${fmt(tQ3)}`,
+          tMed, iqr: `${fmt(tQ1)}â€“${fmt(tQ3)}`,
           cMed, costMed,
           toolsMed: quantile(sub.map((r) => r.tool_call_count), 0.5),
           dupMed: quantile(sub.map((r) => r.duplicate_file_reads), 0.5),
@@ -337,53 +363,12 @@
       document.getElementById('durChart').innerHTML = durHtml;
 
       document.getElementById('summaryTable').innerHTML = `
-        <thead>
-          <tr>
-            <th>Configuration</th><th class="num">n</th><th class="num">Public / Hidden</th>
-            <th class="num">Total (Med)</th><th>IQR (Q1–Q3)</th><th class="num">Context Vol</th>
-            <th class="num">Est. Cost</th><th class="num">Tool Calls</th><th class="num">Dup Reads</th><th class="num">Duration</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${summary.map((s) => `
-            <tr>
-              <td><i class="dot" style="background:${s.exp.color}"></i>${s.exp.label}</td>
-              <td class="num">${s.n}</td>
-              <td class="num"><span class="pill pill-pass">${s.pub}/${s.n} · ${s.hid}/${s.n}</span></td>
-              <td class="num"><strong>${fmt(s.tMed)}</strong></td>
-              <td>${s.iqr}</td>
-              <td class="num">${fmt(s.cMed)}</td>
-              <td class="num">${fmt(s.costMed)}</td>
-              <td class="num">${s.toolsMed}</td>
-              <td class="num">${s.dupMed}</td>
-              <td class="num">${s.dMed.toFixed(2)}s</td>
-            </tr>`).join('')}
-        </tbody>`;
+        <thead><tr><th>Configuration</th><th class="num">n</th><th class="num">Public / Hidden</th><th class="num">Total (Med)</th><th>IQR (Q1â€“Q3)</th><th class="num">Context Vol</th><th class="num">Est. Cost</th><th class="num">Tool Calls</th><th class="num">Dup Reads</th><th class="num">Duration</th></tr></thead>
+        <tbody>${summary.map((s) => `<tr><td><i class="dot" style="background:${s.exp.color}"></i>${s.exp.label}</td><td class="num">${s.n}</td><td class="num"><span class="pill pill-pass">${s.pub}/${s.n} Â· ${s.hid}/${s.n}</span></td><td class="num"><strong>${fmt(s.tMed)}</strong></td><td>${s.iqr}</td><td class="num">${fmt(s.cMed)}</td><td class="num">${fmt(s.costMed)}</td><td class="num">${s.toolsMed}</td><td class="num">${s.dupMed}</td><td class="num">${s.dMed.toFixed(2)}s</td></tr>`).join('')}</tbody>`;
 
       document.getElementById('rawTable').innerHTML = `
-        <thead>
-          <tr>
-            <th>Run ID</th><th>Config</th><th class="num">Rep</th>
-            <th class="num">Uncached</th><th class="num">Cached</th><th class="num">Output</th>
-            <th class="num">Total</th><th class="num">Context Vol</th><th class="num">Tools</th><th class="num">Duration</th><th>Public / Hidden</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${rows.map((r) => `
-            <tr>
-              <td><code>${r.run_id}</code></td>
-              <td>${r.experiment}</td>
-              <td class="num">${r.repetition}</td>
-              <td class="num">${fmt(r.uncached_input_tokens)}</td>
-              <td class="num">${fmt(r.cached_input_tokens)}</td>
-              <td class="num">${fmt(r.output_tokens)}</td>
-              <td class="num"><strong>${fmt(r.total_tokens)}</strong></td>
-              <td class="num">${fmt(r.total_context_volume)}</td>
-              <td class="num">${r.tool_call_count}</td>
-              <td class="num">${r.duration_sec.toFixed(2)}s</td>
-              <td><span class="pill pill-pass">${r.public_test_pass} / ${r.hidden_test_pass}</span></td>
-            </tr>`).join('')}
-        </tbody>`;
+        <thead><tr><th>Run ID</th><th>Config</th><th class="num">Rep</th><th class="num">Uncached</th><th class="num">Cached</th><th class="num">Output</th><th class="num">Total</th><th class="num">Context Vol</th><th class="num">Tools</th><th class="num">Duration</th><th>Public / Hidden</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><td><code>${r.run_id}</code></td><td>${r.experiment}</td><td class="num">${r.repetition}</td><td class="num">${fmt(r.uncached_input_tokens)}</td><td class="num">${fmt(r.cached_input_tokens)}</td><td class="num">${fmt(r.output_tokens)}</td><td class="num"><strong>${fmt(r.total_tokens)}</strong></td><td class="num">${fmt(r.total_context_volume)}</td><td class="num">${r.tool_call_count}</td><td class="num">${r.duration_sec.toFixed(2)}s</td><td><span class="pill pill-pass">${r.public_test_pass} / ${r.hidden_test_pass}</span></td></tr>`).join('')}</tbody>`;
     }
 
     document.getElementById('csvFileInput').addEventListener('change', (ev) => {
@@ -395,9 +380,8 @@
     fetch('../results-v2.csv')
       .then((res) => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.text(); })
       .then((txt) => render(parseCsv(txt), '../results-v2.csv (live)'))
-      .catch(() => {
-        document.getElementById('dataSourceBadge').textContent = 'Click "Load CSV" → benchmarks/results-v2.csv';
-      });
+      .catch(() => render(parseCsv(document.getElementById('embeddedCsv').textContent), 'Embedded n=10 snapshot'));
   </script>
 </body>
 </html>
+
